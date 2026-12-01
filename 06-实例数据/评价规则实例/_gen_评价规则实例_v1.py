@@ -26,7 +26,13 @@ NS = "https://ontology.cset-digital.cn/urban-renewal#"
 UR = Namespace(NS)
 
 # (2026序号, 指标名, 依据文件简写, 方向, 四档[(档名, 下界, 上界, 含下界, 含上界)])
-# 单元：None 表示无穷；上/下界按手册原文（等号归低档，高档用开区间规避重叠）
+# 单元：None 表示无穷。
+# 区间口径（2026-11-30 大王批注，README-补档19项-v1.md §四第45行）：正向指标
+# 含下界不含上界 [lo,hi)；逆向指标上闭下开 (lo,hi]；整数计数用半开区间表达离散档。
+# 任何数值不得同时落两档——2026-11-30 已修 33/34/35/39/42 五处旧 bug（边界归高档）。
+# 指标 49 批注口径（README-补档19项-v1.md §四第46行）：指标结果仍是「改造个数」（yaml 不变），
+# 但评价用的是「改造个数 ÷ 应改造个数」的完成率（%），故档位 100=很好、<100=不足——数值与口径一致，
+# 不新增三元组、不改 yaml（第三步接数据源时按完成率取值即可）。
 ROWS = [
  (27, "绿道服务半径覆盖率", "国家园林城市评选标准2022", "正向",
   [("很好", 70, None, True, False), ("较好", 60, 70, True, False),
@@ -42,12 +48,12 @@ ROWS = [
  (32, "历史文化街区、历史建筑挂牌建档率", "中办国办加强历史文化保护传承意见", "正向",
   [("很好", 100, None, True, False), ("不足", None, 100, False, False)]),
  (33, "历史建筑空置率", "住建部2022城市体检指标体系", "逆向",
-  [("很好", None, 10, False, True), ("较好", 10, 15, True, False),
-   ("一般", 15, 20, True, False), ("不足", 20, None, True, False)]),
+  [("很好", None, 10, False, True), ("较好", 10, 15, False, True),
+   ("一般", 15, 20, False, True), ("不足", 20, None, False, False)]),
  (34, "历史文化资源遭受破坏的负面事件数", "2026手册", "逆向",
-  [("很好", None, 0, False, True), ("不足", 0, None, True, False)]),
+  [("很好", None, 0, False, True), ("不足", 0, None, False, False)]),
  (35, "擅自拆除历史文化街区内建筑物、构筑物的数量", "2026手册", "逆向",
-  [("很好", None, 0, False, True), ("不足", 0, None, True, False)]),
+  [("很好", None, 0, False, True), ("不足", 0, None, False, False)]),
  (37, "城市高峰期机动车平均速度", "GB/T51328-2018", "正向",
   [("很好", 30, None, True, False), ("较好", 20, 30, True, False),
    ("一般", 10, 20, True, False), ("不足", None, 10, False, False)]),
@@ -55,10 +61,10 @@ ROWS = [
   [("很好", 15, None, True, False), ("较好", 10, 15, True, False),
    ("一般", 5, 10, True, False), ("不足", None, 5, False, False)]),
  (39, "公租房保障最长轮候时间", "建保〔2019〕55号", "逆向",
-  [("很好", None, 36, False, True), ("较好", 36, 48, True, False),
-   ("一般", 48, 60, True, False), ("不足", 60, None, True, False)]),
+  [("很好", None, 36, False, True), ("较好", 36, 48, False, True),
+   ("一般", 48, 60, False, True), ("不足", 60, None, False, False)]),
  (42, "房屋市政工程生产安全事故死亡率", "建质规〔2022〕2号", "逆向",
-  [("很好", None, 0, False, True), ("不足", 0, None, True, False)]),
+  [("很好", None, 0, False, True), ("不足", 0, None, False, False)]),
  (44, "应急水源供水保障率", "GB50282-2016等", "正向",
   [("很好", 60, None, True, False), ("较好", 40, 60, True, False),
    ("一般", 30, 40, True, False), ("不足", None, 30, False, False)]),

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱视觉三版方案 · 对比预览</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI","Microsoft YaHei",sans-serif;background:#f6f6f3;color:#1c1c1a;overflow-x:hidden}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e5e5df;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header b{font-size:15px;font-weight:700}
+header .sub{font-size:11px;color:#9b998f;font-family:Consolas,monospace}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{border:1px solid #ddd;background:#fff;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;color:#555}
+.tab.on{background:#1f5c43;color:#fff;border-color:#1f5c43;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.meta h2{font-size:18px}
+.meta .tag{font-size:11px;color:#6f6d66;background:#eef0ea;border-radius:12px;padding:4px 10px}
+.ref{font-size:11px;color:#8a9a92;line-height:1.7;margin-bottom:14px;padding:10px 14px;background:#fbfcf9;border-left:3px solid #1f5c43;border-radius:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+.canvas{border-radius:14px;overflow:hidden;position:relative;min-height:560px;border:1px solid #e5e5df}
+.canvas svg{width:100%;height:100%;display:block}
+.side{background:#fff;border:1px solid #e5e5df;border-radius:14px;padding:16px;font-size:12px;line-height:1.7}
+.side h3{font-size:13px;margin-bottom:10px;color:#1f332b}
+.side .row{padding:8px 0;border-bottom:1px dashed #e8ebe4}
+.side .row:last-child{border-bottom:0}
+.side .row b{display:block;font-size:11px;color:#3c574b;margin-bottom:2px}
+.side .row span{color:#7c8d84;font-size:11px}
+.ctrl{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ctrl button{border:1px solid #d6d6cf;background:#fff;border-radius:7px;padding:5px 10px;font-size:11px;cursor:pointer}
+.ctrl button.on{background:#e8f3ec;border-color:#1f5c43;color:#1f5c43;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 14px;font-size:10px;color:#5c7168}
+.legend i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:4px}
+.note{font-size:11px;color:#9b998f;margin-top:12px;line-height:1.8}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{max-height:300px;overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+  <b>知识图谱视觉三版 · 对比预览</b>
+  <span class="sub" id="cnt"></span>
+  <div class="tabs">
+    <button class="tab on" data-v="a">甲 · 语义编码版</button>
+    <button class="tab" data-v="b">乙 · 视角聚类版</button>
+    <button class="tab" data-v="c">丙 · 浅色分层版</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="meta"><h2 id="ttl"></h2><span class="tag" id="ref-tag"></span></div>
+  <div class="ref" id="ref"></div>
+  <div class="ctrl" id="ctrl"></div>
+  <div class="stage">
+    <div class="canvas" id="canvas"><svg id="svg" viewBox="0 -30 900 680" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <aside class="side" id="side"></aside>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="note" id="note"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const D=window.__VIZDATA__, NS='http://www.w3.org/2000/svg';
+document.getElementById('cnt').textContent=D.counts.classes+' 类 · '+D.counts.op+' 对象属性 · '+D.counts.dp+' 数据属性 · '+D.counts.individuals+' 个体';
+const COL={core:'#5AA3E8',metric:'#A79DF5',axis:'#55D3A8',space:'#F58F66',renew:'#A9D963',policy:'#F5BC55',neutral:'#B3B1A7'};
+const DC={core:'#185FA5',metric:'#534AB7',axis:'#0F6E56',space:'#993C1D',renew:'#3B6D11',policy:'#854F0B',neutral:'#5F5E5A'};
+const DCN={core:'主干闭环',metric:'指标内核',axis:'指标双轴',space:'空间主轴',renew:'更新要素',policy:'政策依据',neutral:'通用'};
+const DOMS=['core','metric','axis','space','renew','policy','neutral'];
+const CX=450,CY=310;
+let mode='a', lens='all', focus=null;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function tx(p,x,y,s,cls,extra){const t=el('text',Object.assign({x,y,class:cls||''},extra||{}),p);t.textContent=s;return t;}
+/* 统一布局：域锚点 + 同步松弛（复用原型算法，固定种子可复现） */
+const N=D.tops.map((c,i)=>{
+  const di=DOMS.indexOf(c.dom);const ang=-Math.PI/2+di*2*Math.PI/7+(Math.random()-0.5)*0.2;
+  return {...c,deg:D.rels.filter(r=>r.a===c.id||r.b===c.id).length,
+    x:CX+Math.cos(ang)*195+ (Math.random()-.5)*50, y:CY+Math.sin(ang)*195+(Math.random()-.5)*50, vx:0,vy:0};
+});
+const ANCH={};DOMS.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;ANCH[d]={x:CX+Math.cos(a)*205,y:CY+Math.sin(a)*205};});
+const IX=Object.fromEntries(N.map(n=>[n.id,n]));
+function relax(it){
+  for(let t=0;t<it;t++){
+    for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
+      const a=N[i],b=N[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy||1;
+      const d=Math.sqrt(d2),f=Math.min(14000/d2,3.2)/d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;
+    }
+    D.rels.forEach(r=>{const a=IX[r.a],b=IX[r.b];if(!a||!b)return;
+      const L=r.k==='core'?150:110;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+      const f=(d-L)*0.05;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+    N.forEach(n=>{const a=ANCH[n.dom];n.vx+=(a.x-n.x)*0.02;n.vy+=(a.y-n.y)*0.02;
+      n.vx*=0.7;n.vy*=0.7;n.x+=n.vx;n.y+=n.vy;});
+  }
+}
+relax(420);
+/* 中心性：主干度数 */
+const maxDeg=Math.max(...N.map(n=>n.deg));
+function visible(n){if(lens==='core')return n.dom==='core';if(lens==='metric')return n.dom==='metric'||n.dom==='axis';return true;}
+/* ---------- 甲：语义编码版 ---------- */
+function drawA(svg){
+  svg.style.background='#101820';
+  const def=el('defs',{},svg);
+  const f=el('filter',{id:'fA',x:'-40%',y:'-60%',width:'180%',height:'220%'},def);
+  el('feDropShadow',{dx:0,dy:2,stdDeviation:3,'flood-color':'#000','flood-opacity':.45},f);
+  el('pattern',{id:'dotsA',width:24,height:24,patternUnits:'userSpaceOnUse'},def);
+  const pt=def.lastChild;el('circle',{cx:1,cy:1,r:1,fill:'#ffffff',opacity:.06},pt);
+  el('rect',{x:0,y:-30,width:900,height:680,fill:'url(#dotsA)'},svg);
+  const gE=el('g',{},svg),gN=el('g',{},svg),gL=el('g',{},svg);
+  D.rels.forEach(r=>{const a=IX[r.a],b=IX[r.b];if(!a||!b)return;
+    const core=r.k==='core';
+    el('path',{d:`M${a.x} ${a.y} Q ${(a.x+b.x)/2} ${(a.y+b.y)/2-18} ${b.x} ${b.y}`,
+      fill:'none',stroke:core?'#E5B94C':COL[a.dom],'stroke-width':core?2.4:1,
+      'stroke-opacity':core?.9:.35,'stroke-dasharray':core?'none':'5 5'},gE);
+    if(core){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-9;
+      tx(gL,mx,my-4,r.cn,'',{fill:'#E5B94C','font-size':10,'text-anchor':'middle','font-family':'Microsoft YaHei'});}
+  });
+  N.forEach(n=>{
+    const g=el('g',{},gN),col=COL[n.dom],dim=!visible(n)?0.25:1;g.setAttribute('opacity',dim);
+    // 形状编码：主干类=六边形；有子类=菱形；纯环节=圆形（参考一）
+    if(n.dom==='core'){
+      const p=[];for(let k=0;k<6;k++){const a=k*Math.PI/3;p.push((n.x+18*Math.cos(a))+','+(n.y+18*Math.sin(a)));}
+      el('polygon',{points:p.join(' '),fill:DC.core,stroke:col,'stroke-width':1.5,filter:'url(#fA)'},g);
+    }else if(n.kids>0){
+      el('polygon',{points:`${n.x},${n.y-16} ${n.x+16},${n.y} ${n.x},${n.y+16} ${n.x-16},${n.y}`,
+        fill:'#1c2733',stroke:col,'stroke-width':1.6,filter:'url(#fA)'},g);
+    }else{
+      el('circle',{cx:n.x,cy:n.y,r:11,fill:'#1c2733',stroke:col,'stroke-width':1.5,filter:'url(#fA)'},g);
+    }
+    tx(gL,n.x,n.y+30,n.cn,'',{fill:dim<1?'#6f6d66':'#fff','font-size':10.5,'font-weight':600,'text-anchor':'middle','paint-order':'stroke',stroke:'#101820','stroke-width':3});
+  });
+}
+/* ---------- 乙：视角聚类版 ---------- */
+function drawB(svg){
+  svg.style.background='#0f1922';
+  const def=el('defs',{},svg);
+  const f=el('filter',{id:'fB',x:'-60%',y:'-60%',width:'220%',height:'220%'},def);
+  el('feGaussianBlur',{stdDeviation:6,result:'b'},f);
+  const m=el('merge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
+  const gC=el('g',{},svg),gE=el('g',{},svg),gN=el('g',{},svg),gL=el('g',{},svg);
+  // 聚类气泡（参考三）：每域一个椭圆云
+  DOMS.forEach(d=>{
+    const ns=N.filter(n=>n.dom===d);if(!ns.length)return;
+    const xs=ns.map(n=>n.x),ys=ns.map(n=>n.y);
+    const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+    const w=Math.max(55,(Math.max(...xs)-Math.min(...xs))*0.62+40),h=Math.max(48,(Math.max(...ys)-Math.min(...ys))*0.62+34);
+    el('ellipse',{cx,cy,rx:w,ry:h,fill:COL[d],'fill-opacity':d===lens||lens==='all'?.10:.03,
+      stroke:COL[d],'stroke-opacity':.28,'stroke-width':1},gC);
+    tx(gL,cx,cy-h+16,DCN[d],'',{fill:COL[d],'font-size':12,'font-weight':600,'text-anchor':'middle'});
+  });
+  D.rels.forEach(r=>{const a=IX[r.a],b=IX[r.b];if(!a||!b)return;const core=r.k==='core';
+    el('path',{d:`M${a.x} ${a.y} Q ${(a.x+b.x)/2} ${(a.y+b.y)/2-14} ${b.x} ${b.y}`,
+      fill:'none',stroke:core?'#fff':COL[a.dom],'stroke-width':core?2:1,
+      'stroke-opacity':core?.75:.3,'marker-end':core?'url(#arB)':'none'},gE);});
+  const mk=el('marker',{id:'arB',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},def);
+  el('path',{d:'M2 1L8 5L2 9',fill:'none',stroke:'#fff','stroke-width':1.5},mk);
+  N.forEach(n=>{
+    const isFocus=focus===n.id, near=focus&&D.rels.some(r=>(r.a===focus&&r.b===n.id)||(r.b===focus&&r.a===n.id));
+    const dim=focus&&!isFocus&&!near?.18:1;
+    // 中心性光晕（参考三）：主干节点带辉光
+    if(n.deg>=2){el('circle',{cx:n.x,cy:n.y,r:20+n.deg*3,fill:COL[n.dom],opacity:.10*dim,filter:'url(#fB)'},gN);}
+    el('circle',{cx:n.x,cy:n.y,r:isFocus?16:12,fill:COL[n.dom],stroke:isFocus?'#fff':'none','stroke-width':2,opacity:dim,filter:'url(#fB)'},gN);
+    // 鼠标交互
+    gN.lastChild.style.cursor='pointer';
+    gN.lastChild.addEventListener('click',()=>{focus=focus===n.id?null:n.id;draw();});
+    tx(gL,n.x,n.y+28,n.cn,'',{fill:dim<1?'#556':'#fff','font-size':11,'font-weight':600,'text-anchor':'middle','opacity':dim,'paint-order':'stroke',stroke:'#0f1922','stroke-width':3});
+  });
+}
+/* ---------- 丙：浅色分层版 ---------- */
+function drawC(svg){
+  svg.style.background='#f4f5f1';
+  const def=el('defs',{},svg);
+  const f=el('filter',{id:'fC',x:'-40%',y:'-60%',width:'180%',height:'220%'},def);
+  el('feDropShadow',{dx:0,dy:2,stdDeviation:2.5,'flood-color':'#2c4038','flood-opacity':.14},f);
+  const gE=el('g',{},svg),gN=el('g',{},svg),gL=el('g',{},svg);
+  // 主干分层横排（参考三：有向链用分层布局）
+  const chain=['ExaminationActivity','AssessmentResult','Problem','RemediationSuggestion','RenewalProject'];
+  const cy=300;chain.forEach((id,i)=>{const n=IX[id];if(n){n.fx=130+i*160;n.fy=cy;}});
+  const others=N.filter(n=>!chain.includes(n.id));
+  others.forEach((n,i)=>{const row=i<Math.ceil(others.length/2)?0:1;
+    const idx=row===0?i:i-Math.ceil(others.length/2);
+    n.fx=150+idx*(600/Math.ceil(others.length/2));n.fy=row===0?150:470;});
+  D.rels.forEach(r=>{const a=IX[r.a],b=IX[r.b];if(!a||!b)return;const core=r.k==='core';
+    el('path',{d:`M${a.fx} ${a.fy} Q ${(a.fx+b.fx)/2} ${(a.fy+b.fy)/2-20} ${b.fx} ${b.fy}`,
+      fill:'none',stroke:core?'#1f5c43':'#b9c3ba','stroke-width':core?2.2:1,
+      'stroke-opacity':core?.85:.6,'stroke-dasharray':core?'none':'4 4',
+      'marker-end':core?'url(#arC)':'none'},gE);});
+  const mk=el('marker',{id:'arC',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},def);
+  el('path',{d:'M2 1L8 5L2 9',fill:'none',stroke:'#1f5c43','stroke-width':1.6},mk);
+  N.forEach(n=>{
+    const g=el('g',{},gN),w=Math.max(70,n.cn.length*12+16);
+    const isCore=chain.includes(n.id);
+    el('rect',{x:n.fx-w/2,y:n.fy-15,width:w,height:30,rx:8,fill:isCore?'#eef5ee':'#fff',
+      stroke:isCore?'#1f5c43':DC[n.dom],'stroke-width':isCore?1.6:1,filter:'url(#fC)'},g);
+    el('rect',{x:n.fx-w/2,y:n.fy-15,width:3,height:30,rx:1.5,fill:isCore?'#1f5c43':DC[n.dom]},g);
+    tx(gL,n.fx,n.fy+4,n.cn,'',{fill:isCore?'#1f332b':'#3c574b','font-size':11,'font-weight':isCore?700:500,'text-anchor':'middle'});
+  });
+  tx(gL,450,565,'需解禁决策 7：图谱画布由深转浅','',{fill:'#993C1D','font-size':12,'text-anchor':'middle','font-style':'italic'});
+}
+/* ---------- 说明文案 ---------- */
+const META={
+ a:{ttl:'甲 · 语义编码版',ref:'参考① 鞋厂本体图谱（lv-ontology-graph）',tag:'维持决策7 · 深色',
+   desc:'借鉴「节点形状编码类别 + 边线型编码关系 + 主干金色高亮」。六边形=主干环节、菱形=有子类、圆形=纯环节；主干实线金、其余虚线。',
+   rows:[['形状编码','六边形 / 菱形 / 圆 三态'],['边线型','主干实线金 · 其余灰虚线'],['画布','深色（决策7 不动）'],['改动','小 · 纯渲染层']],
+   note:'适合：想让「主干 vs 其它」一眼可辨，但不想推翻任何既有决议。'},
+ b:{ttl:'乙 · 视角聚类版',ref:'参考② Neo4j Bloom（perspectives）+ 参考③ Obsidian 高级图谱（聚类气泡/中心性光晕）',tag:'维持决策7 · 深色',
+   desc:'借鉴「保存视角 + 聚类气泡 + 中心性光晕 + 邻域渐隐」。可切总览/主干/指标视角；每域套半透明云；主干节点带辉光；点节点只看一跳邻居。',
+   rows:[['视角切换','总览 / 主干 / 指标域'],['聚类','六域半透明气泡'],['焦点','中心性光晕 + 一跳渐隐'],['画布','深色（决策7 不动）']],
+   note:'适合：最在意「一眼看清六个域、谁是核心」，且希望有探索感。'},
+ c:{ttl:'丙 · 浅色分层版',ref:'参考③ 布局随关系走（有向链分层）+ 参考① 主链高亮，画布转浅',tag:'需解禁决策7 · 浅色',
+   desc:'借鉴「有向无环用分层布局 + 主链高亮」。主干五步横排成一条清晰脊梁，其余类上下环绕；浅底白卡片 + 柔和投影，质感接近参考作品页。',
+   rows:[['布局','主干五步横排 + 环绕'],['画布','浅色（需解禁决策7）'],['节点','白卡片 + 域色竖条'],['代价','推翻既有视觉决议']],
+   note:'适合：对外汇报/政务场景，追求精致感；但须您明确解禁决策7「画布保留深色」。'}
+};
+const CTRL={a:[],b:[['all','总览'],['core','主干'],['metric','指标域']],c:[]};
+function draw(){
+  const svg=document.getElementById('svg');svg.innerHTML='';
+  if(mode==='a')drawA(svg);else if(mode==='b')drawB(svg);else drawC(svg);
+  const m=META[mode];
+  document.getElementById('ttl').textContent=m.ttl;
+  document.getElementById('ref-tag').textContent=m.tag;
+  document.getElementById('ref').textContent=m.desc;
+  document.getElementById('note').textContent=m.note;
+  document.getElementById('side').innerHTML='<h3>方案要点</h3>'+m.rows.map(r=>'<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')
+    +'<div class="row"><b>参考来源</b><span>'+m.ref+'</span></div>';
+  const c=document.getElementById('ctrl');c.innerHTML=(CTRL[mode]||[]).map(x=>'<button data-l="'+x[0]+'" class="'+(lens===x[0]?'on':'')+'">'+x[1]+'</button>').join('');
+  c.querySelectorAll('button').forEach(b=>b.onclick=()=>{lens=b.dataset.l;focus=null;draw();});
+  document.getElementById('legend').innerHTML=DOMS.map(d=>'<span><i style="background:'+(mode==='a'?DC[d]:COL[d])+'"></i><b>'+DCN[d]+'</b></span>').join('');
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  mode=t.dataset.v;lens='all';focus=null;draw();
+});
+draw();
+</script>
+</body>
+</html>

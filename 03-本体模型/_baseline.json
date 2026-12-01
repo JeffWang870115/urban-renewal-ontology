@@ -1,19 +1,19 @@
 {
- "generated": "2026-11-22 19:20:34",
+ "generated": "2026-12-01 21:32:09",
  "note": "本体全链自检基线。产物发生正当变更时用 --update 重建；勿手改。",
  "counts": {
-  "ttl_triples": 2389,
-  "ttl_classes": 148,
+  "ttl_triples": 2475,
+  "ttl_classes": 149,
   "ttl_object_props": 47,
-  "ttl_datatype_props": 103,
+  "ttl_datatype_props": 121,
   "ttl_subclass_edges": 91,
-  "ttl_abox_total": 159,
+  "ttl_abox_total": 162,
   "ttl_abox_by_class": {
-   "CheckItem": 56,
+   "CheckItem": 58,
    "CollectionMethod": 9,
    "Dimension": 5,
    "EvaluationMethod": 4,
-   "EvaluationOutput": 2,
+   "EvaluationOutput": 3,
    "FormulaType": 7,
    "Indicator": 55,
    "IndicatorCategory": 13,
@@ -42,11 +42,11 @@
   }
  },
  "sha256": {
-  "03-本体模型/城市体检-更新本体.ttl": "10625990ff5bc55df0dc4e02ea82478d3e194f5d1ac682b371fc8f2b8716d81c",
+  "03-本体模型/城市体检-更新本体.ttl": "fab9cc01b5a516add304559ef03a55b93560df921ff40d9591f04c57f1c6c0a8",
   "03-本体模型/城市体检-更新约束.shacl": "ca1b52e8aa32c319a28dbef05eb5f3c28647a11a534b935ce4aae4f7853b72fd",
   "03-本体模型/常用查询.sparql": "17d3517338dd376e1888e61cc84c56df1712d636e4f63ab52a2d17840aa23cc9",
-  "03-本体模型/类与层级.md": "1c1f71307701ff1fb65650cd5f33fa98037b1ce07fa7f939bd4b8922ad033dbd",
-  "05-产出/原型方案/原型/data/ontology.json": "9b81ac10e38211f59999f5dd0891b5c00ef0f996178b119fc876a24fa938a352",
-  "05-产出/原型方案/原型/data/ontology.js": "1b66d28bb29eff7ebd32971651043d0d49603b0bf1246c279148b1cb51b45c3c"
+  "03-本体模型/类与层级.md": "8b1c685b39066de2a51c84106d1dfaa382784c0098761c553d2e40f713d304f4",
+  "05-产出/原型方案/原型/data/ontology.json": "61585472514ee32fbcb97b0f07b8e818ffd1415fb8314552bbcec45b6e9224a3",
+  "05-产出/原型方案/原型/data/ontology.js": "7bc25ed4043f3eb40c45944e41d3d052fe5746723a56abbe904a8b59b8032dd2"
  }
 }

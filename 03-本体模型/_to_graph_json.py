@@ -3,7 +3,7 @@
 
 输入（同源）：
   03-本体模型/城市体检-更新本体.ttl      类 / 属性 / ABox 个体的权威机读源
-  03-本体模型/类与层级.md                16 个顶层类（§一）+ 支撑父类（§2.9、§三）
+  03-本体模型/类与层级.md                §一 顶层类（数量从标题动态解析）+ 支撑父类（§2.9、§三）
   04-指标映射/55项指标.yaml              55 项指标的详情
 
 输出：
@@ -48,6 +48,7 @@ DOMAIN_OF = {
     "RenewalObject": "renew", "RenewalApproach": "renew", "Actor": "renew", "Fund": "renew",
     "PolicyStandard": "policy",
     "TimePeriod": "neutral",
+    "CalculationRule": "metric",  # 2026-12-01 B 案：计算规则归指标内核域
 }
 DOMAIN_CN = {
     "core": "主干闭环", "metric": "指标内核", "axis": "指标双轴",
@@ -96,8 +97,11 @@ def parse_md():
         if m:
             cn, en, uid, desc, src, status = (x.strip() for x in m.groups())
             top[uid] = {"cn": cn, "en": en, "desc": desc, "source": src, "status": status}
-    if len(top) != 17:
-        die(f"类与层级.md §一 解析到 {len(top)} 个顶层类，期望 17")
+    # 数量从 md 标题动态解析，不写死（历史教训：写死清单曾两次吞掉新增类）
+    mt = re.search(r"## 一、顶层类（(\d+) 个", text)
+    expect_top = int(mt.group(1)) if mt else len(top)
+    if len(top) != expect_top:
+        die(f"类与层级.md §一 解析到 {len(top)} 个顶层类，标题声明 {expect_top}")
 
     # §2.9 支撑类表（对象分类父类 / 受控词表 / 规则族）
     support, inside = {}, False

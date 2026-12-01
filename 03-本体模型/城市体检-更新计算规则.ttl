@@ -1,0 +1,1233 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ur: <https://ontology.cset-digital.cn/urban-renewal#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ur:Indicator_1 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "第一次全国自然灾害综合风险普查房屋建筑和市政设施调查数据成果＋专业人员现场排查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，结构安全状态≠安全)"@zh ;
+    ur:numeratorExpr "住宅（结构安全状态≠安全）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_10 a ur:CalculationRule ;
+    ur:calcBasisText "应配尽配（完整居住社区标准）；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B"@zh ;
+    ur:calcScope "街道下辖社区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业部门或社区提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(社区，托育设施配建不达标)"@zh ;
+    ur:numeratorExpr "社区（托育设施配建不达标）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_11 a ur:CalculationRule ;
+    ur:calcBasisText "1车位/户配建要求；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B2"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:caliberCaveat "【11-27大王定稿】整体替代手册原文『<1车位/户或统筹周边仍不足』；三步判定阈值25%；需求数取小区户数(先小区基本信息housingUnitCount，无则取下辖楼栋)"@zh,
+        "【11-27数据缺口】57小区户数=0且人口=0、楼栋仅单元数无户数，无法算比例，排除不计"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "小区物业提供数据＋专业人员现场调研填报"@zh ;
+    ur:denominatorExpr "小区车位总需求数(=小区户数，取housingUnitCount)"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "三步：①车位缺口数=小区车位总需求数(=小区户数)−小区车位现状数；②缺口比例=缺口数÷需求数×100%；③比例≥25%判为该小区『存在较大缺口』；指标值=满足小区数"@zh ;
+    ur:judgeExpr "车位缺口比例 = (小区户数 − 小区车位现状数) ÷ 小区户数 × 100%"@zh ;
+    ur:judgeThreshold "25%"@zh ;
+    ur:numeratorExpr "小区（车位缺口比例≥25%）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_12 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R3"@zh ;
+    ur:calcParadigm "E"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:caliberCaveat "【11-27大王二裁定】只累加正缺口：供给富余的小区记0、不回冲他小区缺口；带符号Σ6868→正缺口Σ7037，社区表 Q/W 列已按台账另存修正版"@zh,
+        "【口径说明】本条为供需缺口求和（Σ max(0,居民需求−供给)），非年度差分；R3 形态名『差值／增量』在本条作广义理解（源文档映射 R3＝求和/缺口）"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "小区物业提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "Σ max(0, 居民需求 − 供给)，即只累加正缺口（供给富余不回冲）"@zh ;
+    ur:numeratorExpr "各小区 max(0, 充电桩居民需求 − 现有供给)"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_13 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "小区物业提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(小区，电动自行车充电设施未配建)"@zh ;
+    ur:numeratorExpr "小区（电动自行车充电设施未配建）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_14 a ur:CalculationRule ;
+    ur:calcBasisText "应配尽配（完整居住社区标准）；三值：未配建/不达标/达标；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B"@zh ;
+    ur:calcScope "街道下辖社区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业部门或社区提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(社区，公共活动场地配建不达标)"@zh ;
+    ur:numeratorExpr "社区（公共活动场地配建不达标）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_15 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "E"@zh ;
+    ur:calcScope "居住小区/社区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "社区、小区物业提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:formulaExpr "sum(不达标步行道长度)"@zh ;
+    ur:numeratorExpr "sum（不达标步行道长度）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_16 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "小区物业提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(小区，生活垃圾分类未实施)"@zh ;
+    ur:numeratorExpr "小区（生活垃圾分类未实施）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_17 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "社区提供＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(小区，物业管理未实施)"@zh ;
+    ur:numeratorExpr "小区（物业管理未实施）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_18 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "居住小区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "小区物业提供＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(小区，需智慧化改造)"@zh ;
+    ur:numeratorExpr "小区（需智慧化改造）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_19 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；参考完整居住社区标准；手册表7"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C1"@zh ;
+    ur:calcScope "街道/15分钟生活圈"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F5空间计算"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/遥感/地图测量"@zh ;
+    ur:denominatorExpr "总居住用地面积"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "覆盖居住用地面积 ÷ 总居住用地面积 × 100%"@zh ;
+    ur:numeratorExpr "中学服务半径覆盖的居住用地面积"@zh ;
+    ur:requiresGIS true ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_2 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "风险普查数据＋专业人员现场检测"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，燃气安全状态=有隐患)"@zh ;
+    ur:numeratorExpr "住宅（燃气安全状态=有隐患）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_20 a ur:CalculationRule ;
+    ur:calcBasisText "应配尽配（完整居住社区标准）；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B"@zh ;
+    ur:calcScope "街道/15分钟生活圈"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业部门或社区提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(多功能运动场地，配建不达标)"@zh ;
+    ur:numeratorExpr "多功能运动场地（配建不达标）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_21 a ur:CalculationRule ;
+    ur:calcBasisText "应配尽配（完整居住社区标准）；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B"@zh ;
+    ur:calcScope "街道/15分钟生活圈"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业部门或社区提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(文化活动中心，配建不达标)"@zh ;
+    ur:numeratorExpr "文化活动中心（配建不达标）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_22 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；参考完整居住社区标准；手册表7"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C1"@zh ;
+    ur:calcScope "街道/15分钟生活圈"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F5空间计算"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/遥感/地图测量"@zh ;
+    ur:denominatorExpr "总居住用地面积"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "覆盖居住用地面积 ÷ 总居住用地面积 × 100%"@zh ;
+    ur:numeratorExpr "公园绿化活动场地服务半径覆盖的居住用地面积"@zh ;
+    ur:requiresGIS true ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_23 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "街区道路"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "城管/交管巡查＋现场调研"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:formulaExpr "count(道路，存在乱停乱放)"@zh ;
+    ur:numeratorExpr "道路（存在乱停乱放）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_24 a ur:CalculationRule ;
+    ur:calcBasisText "任一核查项未通过即计（OR）；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "建成区老旧商业街区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(老旧商业街区，需更新改造)"@zh ;
+    ur:numeratorExpr "老旧商业街区（需更新改造）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_25 a ur:CalculationRule ;
+    ur:calcBasisText "任一核查项未通过即计（OR）；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "建成区老旧厂区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(老旧厂区，需更新改造)"@zh ;
+    ur:numeratorExpr "老旧厂区（需更新改造）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_26 a ur:CalculationRule ;
+    ur:calcBasisText "任一核查项未通过即计（OR）；手册表7"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "建成区老旧生活街区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(老旧生活街区，需更新改造)"@zh ;
+    ur:numeratorExpr "老旧生活街区（需更新改造）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_27 a ur:CalculationRule ;
+    ur:calcBasisText "≥70%（国家/生态园林城市）"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C1"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F5空间计算"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查/遥感"@zh ;
+    ur:denominatorExpr "建成区总居住用地面积"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "绿道1千米覆盖居住用地面积 ÷ 总居住用地面积 × 100%"@zh ;
+    ur:numeratorExpr "绿道两侧 1 km 服务范围覆盖的建成区居住用地面积"@zh ;
+    ur:requiresGIS true ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_28 a ur:CalculationRule ;
+    ur:calcBasisText "自定；人均≥2.5㎡(2035)"@zh ;
+    ur:calcForm "R3"@zh ;
+    ur:calcParadigm "E"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】新增面积＝本年度总面积−上年度总面积；D项表述差异消项（原YAML求和口径停用）"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:dimensionUnit "㎡"@zh ;
+    ur:formulaExpr "本年度体育场地总面积 − 上一年度体育场地总面积"@zh ;
+    ur:numeratorExpr "本年度体育场地总面积 − 上一年度"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "本年−上年"@zh .
+
+ur:Indicator_29 a ur:CalculationRule ;
+    ur:calcBasisText "≥0.2㎡/人；自定"@zh ;
+    ur:calcForm "R2"@zh ;
+    ur:calcParadigm "D"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【12-01大王定稿·架构纠正】分母概念=建成区常住人口（主TTL PermanentPopulation），值=640500 在 ABox UD_01.residentPopulation 维护；计算规则不写死数值；撤销旧版硬编码『全市常住人口640500人』"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "建成区常住人口（概念：主TTL ur:PermanentPopulation；具体值见 ABox UD_01.residentPopulation）"@zh ;
+    ur:dimensionUnit "㎡/人"@zh ;
+    ur:formulaExpr "公共文化设施面积 ÷ 常住人口数"@zh ;
+    ur:numeratorExpr "文化建筑总建筑面积"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当年"@zh .
+
+ur:Indicator_3 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "风险普查数据＋专业人员现场排查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，楼道安全状态=有隐患)"@zh ;
+    ur:numeratorExpr "住宅（楼道安全状态=有隐患）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_30 a ur:CalculationRule ;
+    ur:calcBasisText "≥8 km/km²"@zh ;
+    ur:calcForm "R2"@zh ;
+    ur:calcParadigm "D"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/遥感/商业大数据"@zh ;
+    ur:denominatorExpr "建成区面积"@zh ;
+    ur:dimensionUnit "km/km²"@zh ;
+    ur:formulaExpr "城市道路长度 ÷ 建成区面积"@zh ;
+    ur:numeratorExpr "快速路＋主干路＋次干路＋支路长度之和"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_31 a ur:CalculationRule ;
+    ur:calcBasisText "新建100%绿建；星级≥30%合格"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "当年新开工建筑总面积"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "Σ新建绿色建筑面积 ÷ Σ新开工建筑面积 × 100%（同一 `Building` 实体按 建设阶段=新开工 + 绿色建筑属性 筛选）"@zh ;
+    ur:numeratorExpr "当年新开工绿色建筑面积"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当年（新开工）"@zh .
+
+ur:Indicator_32 a ur:CalculationRule ;
+    ur:calcBasisText "100%（应挂尽挂）"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】统计范围确认为建成区；冲突1消项（源文档两口径原貌保留）"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "已认定并公布的总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已挂牌建档数 ÷ 已认定公布总数 × 100%"@zh ;
+    ur:numeratorExpr "完成挂牌建档的街区／历史建筑数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_33 a ur:CalculationRule ;
+    ur:calcBasisText "自定（以用促保）"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】统计范围确认为建成区；冲突1消项（源文档两口径原貌保留）"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "公布的历史建筑总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "闲置≥半年数 ÷ 公布总数 × 100%"@zh ;
+    ur:numeratorExpr "闲置半年以上的历史建筑数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状（闲置≥半年）"@zh .
+
+ur:Indicator_34 a ur:CalculationRule ;
+    ur:calcBasisText "应为 0"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】调查统计即得、无分式；范围建成区、体检时段为当前年度"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查"@zh ;
+    ur:dimensionUnit "起"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "破坏类负面事件数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当前年度"@zh .
+
+ur:Indicator_35 a ur:CalculationRule ;
+    ur:calcBasisText "应为 0"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "核心保护范围·体检时段"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】保留核心保护范围（大王当场改判）、体检时段为当前年度；调查统计无分式"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/遥感"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "核心保护范围内未批准拆除数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当前年度"@zh .
+
+ur:Indicator_36 a ur:CalculationRule ;
+    ur:calcBasisText "自定"@zh ;
+    ur:calcForm "R3"@zh ;
+    ur:calcParadigm "E"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】统计范围统一为建成区"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(保护对象，认定年份=当年) 与上年数之差"@zh ;
+    ur:numeratorExpr "本年已认定公布数 − 上一年度"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "本年−上年"@zh .
+
+ur:Indicator_37 a ur:CalculationRule ;
+    ur:calcBasisText "快速路≥30/主干路≥20 km/h"@zh ;
+    ur:calcForm "R6"@zh ;
+    ur:calcParadigm "R6"@zh ;
+    ur:calcScope "建成区·早晚高峰"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】手册正文与附件一体检内容口径不一致，取简单口径（普通平均，avg）、无加权分母；大类 R6 标签沿用源文档。D项表述差异消项"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/商业大数据"@zh ;
+    ur:dimensionUnit "km/h"@zh ;
+    ur:formulaExpr "avg(机动车高峰期行驶速度观测值)"@zh ;
+    ur:numeratorExpr "机动车高峰期行驶速度观测值"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "工作日早晚高峰"@zh .
+
+ur:Indicator_38 a ur:CalculationRule ;
+    ur:applicability "适用性限定，见 caliberCaveat"@zh ;
+    ur:calcBasisText "超大≥30/特大≥20/大≥10%"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区（仅轨道城市）"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】仅轨道建设的城市计算，无轨道城市无需计算"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F5空间计算"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/商业大数据"@zh ;
+    ur:denominatorExpr "城市总通勤量"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "800米覆盖轨道通勤量 ÷ 城市总通勤量 × 100%"@zh ;
+    ur:numeratorExpr "居住＋就业均在站点 800 m 内的通勤量"@zh ;
+    ur:requiresGIS true ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状（通勤）"@zh .
+
+ur:Indicator_39 a ur:CalculationRule ;
+    ur:calcBasisText "≤36 月"@zh ;
+    ur:calcForm "R5"@zh ;
+    ur:calcParadigm "R5"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "—"@zh ;
+    ur:dimensionUnit "月"@zh ;
+    ur:formulaExpr "max(轮候时间)"@zh ;
+    ur:numeratorExpr "`MAX`(申请受理→配租完成时长)"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当年（已配租）"@zh .
+
+ur:Indicator_4 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "风险普查数据＋专业人员现场排查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，围护安全状态=有隐患)"@zh ;
+    ur:numeratorExpr "住宅（围护安全状态=有隐患）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_40 a ur:CalculationRule ;
+    ur:calcBasisText "自定"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "城市辖区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查/大数据"@zh ;
+    ur:denominatorExpr "城镇开发边界内需改造城中村总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已完成改造数 ÷ 需改造总数 × 100%"@zh ;
+    ur:numeratorExpr "当年完成改造城中村数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当年"@zh .
+
+ur:Indicator_41 a ur:CalculationRule ;
+    ur:calcBasisText "自定"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "—"@zh ;
+    ur:denominatorExpr "需改造危旧房总套(间)数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已完成改造套数 ÷ 需改造套数 × 100%"@zh ;
+    ur:numeratorExpr "上一年度完成改造套(间)数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "上一年度"@zh .
+
+ur:Indicator_42 a ur:CalculationRule ;
+    ur:calcBasisText "依《重大事故判定标准》建质规〔2022〕2号"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】按手册计算规则计算、量纲不纠结；手册未列分式，公式字段留空"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "—"@zh ;
+    ur:denominatorExpr "全年在建房屋市政工程项目数量"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "当年事故死亡人数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "当年（全年）"@zh .
+
+ur:Indicator_43 a ur:CalculationRule ;
+    ur:calcBasisText "自定；公式=抽排量÷建成区面积【批注③】"@zh ;
+    ur:calcForm "R2"@zh ;
+    ur:calcParadigm "D"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】按手册定义补『÷建成区面积』；冲突3消项"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "建成区面积"@zh ;
+    ur:dimensionUnit "m³/h/km²"@zh ;
+    ur:formulaExpr "应急设施每小时抽排水量 ÷ 建成区面积"@zh ;
+    ur:numeratorExpr "排水防涝抽水泵、移动泵车及配套自主发电等应急设施每小时抽排水量"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状（设施能力）"@zh .
+
+ur:Indicator_44 a ur:CalculationRule ;
+    ur:calcBasisText "应急供水≥80L/(人·天)底线"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】按建成区应急供水量＋备用水源能力÷日常总供水能力计算；D项表述差异消项"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "日常总供水能力"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "建成区应急供水量＋备用水源能力 ÷ 日常总供水能力 × 100%"@zh ;
+    ur:numeratorExpr "建成区应急供水量＋备用水源能力"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_45 a ur:CalculationRule ;
+    ur:calcBasisText "仅超大特大城市"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】仅统计具备条件的设施个数、不限城市规模；范围建成区、调查统计无分式"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "具备条件的设施数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_46 a ur:CalculationRule ;
+    ur:calcBasisText "自定"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "城市道路"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】调查统计即得、无分式"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:dimensionUnit "座"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "完好状态 D／E 级桥梁数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_47 a ur:CalculationRule ;
+    ur:calcBasisText "自定（常态化清零）；取第1种÷计划长度【批注②】"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】分母取改造计划长度；冲突2消项"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "改造计划长度"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "年度更新改造长度 ÷ 改造计划长度 × 100%"@zh ;
+    ur:numeratorExpr "年度更新改造长度"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "年度"@zh .
+
+ur:Indicator_48 a ur:CalculationRule ;
+    ur:calcBasisText "5分钟到达（消防站建设标准）"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C1"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F5空间计算"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查/大数据"@zh ;
+    ur:denominatorExpr "建成区建设用地总面积"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "覆盖建设用地面积 ÷ 建设用地总面积 × 100%"@zh ;
+    ur:numeratorExpr "消防站服务半径覆盖的建设用地面积"@zh ;
+    ur:requiresGIS true ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_49 a ur:CalculationRule ;
+    ur:calcBasisText "100%落实（应急〔2023〕126号）"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "—"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】调查统计即得、无分式"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查/大数据"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "上一年度改造的应急避难场所数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "上一年度"@zh .
+
+ur:Indicator_5 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "风险普查数据＋专业人员现场检测"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，管线管道状态=破损)"@zh ;
+    ur:numeratorExpr "住宅（管线管道状态=破损）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_50 a ur:CalculationRule ;
+    ur:calcBasisText "自定"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "较大及以上风险点总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已监测风险点数 ÷ 较大及以上风险点总数 × 100%"@zh ;
+    ur:numeratorExpr "已监测的较大及以上风险点数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_51 a ur:CalculationRule ;
+    ur:calcBasisText "依住建部令37号"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "城市辖区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注裁定】分母取全部分部分项工程数、分子沿用手册原文；D项表述差异消项"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "全部分部分项工程数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "纳入监测网络的危大工程数 ÷ 全部分部分项工程数 × 100%"@zh ;
+    ur:numeratorExpr "纳入监测网络的危大工程数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状（在建）"@zh .
+
+ur:Indicator_52 a ur:CalculationRule ;
+    ur:calcBasisText "100%"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业调查"@zh ;
+    ur:denominatorExpr "高层民用建筑楼栋总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已配置楼栋数 ÷ 高层民用建筑楼栋总数 × 100%（按 `buildingNature`∈{住宅、公共建筑} + `floorCount`≥阈值【待核】筛选）"@zh ;
+    ur:numeratorExpr "已配置系统的高层楼栋数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:Indicator_53 a ur:CalculationRule ;
+    ur:calcBasisText "依住建部「一网统管」通知"@zh ;
+    ur:calcForm "R2"@zh ;
+    ur:calcParadigm "D"@zh ;
+    ur:calcScope "建成区"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "平台管理覆盖面积"@zh ;
+    ur:dimensionUnit "件/km²"@zh ;
+    ur:formulaExpr "按期处置事项数 ÷ 平台覆盖面积"@zh ;
+    ur:numeratorExpr "平台按期处置事项(部件事件)数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "上一年度（处置）"@zh .
+
+ur:Indicator_54 a ur:CalculationRule ;
+    ur:calcBasisText "限时类须按期完成"@zh ;
+    ur:calcForm "R1"@zh ;
+    ur:calcParadigm "C2"@zh ;
+    ur:calcScope "—"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F3分母族"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "官方/行业调查"@zh ;
+    ur:denominatorExpr "应整治问题总数"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:formulaExpr "已整治数 ÷ 应整治数 × 100%"@zh ;
+    ur:numeratorExpr "已实施整治的问题数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "上一年度（整治）"@zh .
+
+ur:Indicator_55 a ur:CalculationRule ;
+    ur:calcBasisText "以数量变化评价"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A1"@zh ;
+    ur:calcScope "—"@zh ;
+    ur:calcStatus "【手册口径】"@zh ;
+    ur:caliberCaveat "【11-26批注确认】调查统计即得、无分式"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "—"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr ""@zh ;
+    ur:numeratorExpr "上一年度生成并纳入项目库的项目数"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "城区指标计算规则与共性因子-v1.md §四；指标公式展开表-v1.md §一"@zh ;
+    ur:timeBasis "上一年度（入库）"@zh .
+
+ur:Indicator_6 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "物业/社区提供＋专业人员现场核查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，适老化改造需求=是)"@zh ;
+    ur:numeratorExpr "住宅（适老化改造需求=是）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_7 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "物业/社区提供＋专业人员现场核查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，节能改造需求=是)"@zh ;
+    ur:numeratorExpr "住宅（节能改造需求=是）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_8 a ur:CalculationRule ;
+    ur:calcBasisText "不适用；手册表1"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "A2"@zh ;
+    ur:calcScope "市辖区既有住宅"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "物业/社区提供＋专业人员现场核查"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:formulaExpr "count(住宅，数字化改造需求=是)"@zh ;
+    ur:numeratorExpr "住宅（数字化改造需求=是）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状/体检时段"@zh .
+
+ur:Indicator_9 a ur:CalculationRule ;
+    ur:calcBasisText "应配尽配（完整居住社区标准）；手册表2"@zh ;
+    ur:calcForm "R4"@zh ;
+    ur:calcParadigm "B"@zh ;
+    ur:calcScope "街道下辖社区"@zh ;
+    ur:calcStatus "【手册·数据获取方式口径】"@zh ;
+    ur:commonFactor "F1统计范围"@zh,
+        "F2时间基准"@zh,
+        "F4分子族"@zh,
+        "F6计算形态"@zh,
+        "F7单位量纲"@zh,
+        "F8数据来源"@zh ;
+    ur:dataSourceNote "行业部门或社区提供数据＋专业人员现场调研填报"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:formulaExpr "count(社区，养老服务设施配建不达标)"@zh ;
+    ur:numeratorExpr "社区（养老服务设施配建不达标）"@zh ;
+    ur:requiresGIS false ;
+    ur:sourceRef "指标公式展开表-v1.md §一（二）；55项指标.yaml"@zh ;
+    ur:timeBasis "现状"@zh .
+
+ur:applicability a owl:DatatypeProperty ;
+    rdfs:label "适用性限定"@zh .
+
+ur:calcBasisText a owl:DatatypeProperty ;
+    rdfs:label "依据／阈值原文"@zh .
+
+ur:calcForm a owl:DatatypeProperty ;
+    rdfs:label "计算形态（R1–R6）"@zh .
+
+ur:calcParadigm a owl:DatatypeProperty ;
+    rdfs:label "判定范式（细类）"@zh .
+
+ur:calcScope a owl:DatatypeProperty ;
+    rdfs:label "统计范围／计算单元"@zh .
+
+ur:calcStatus a owl:DatatypeProperty ;
+    rdfs:label "状态标注"@zh .
+
+ur:caliberCaveat a owl:DatatypeProperty ;
+    rdfs:label "口径冲突／待核（原样保留）"@zh .
+
+ur:commonFactor a owl:DatatypeProperty ;
+    rdfs:label "共性因子（F1–F9）"@zh .
+
+ur:dataSourceNote a owl:DatatypeProperty ;
+    rdfs:label "数据来源说明"@zh .
+
+ur:denominatorExpr a owl:DatatypeProperty ;
+    rdfs:label "分母／基准量"@zh .
+
+ur:dimensionUnit a owl:DatatypeProperty ;
+    rdfs:label "计量单位／量纲"@zh .
+
+ur:formulaExpr a owl:DatatypeProperty ;
+    rdfs:label "计算式原文"@zh .
+
+ur:judgeExpr a owl:DatatypeProperty ;
+    rdfs:label "前置判定表达式"@zh .
+
+ur:judgeThreshold a owl:DatatypeProperty ;
+    rdfs:label "前置判定阈值"@zh .
+
+ur:numeratorExpr a owl:DatatypeProperty ;
+    rdfs:label "分子／被计数项"@zh .
+
+ur:requiresGIS a owl:DatatypeProperty ;
+    rdfs:label "是否需 GIS 空间计算"@zh .
+
+ur:sourceRef a owl:DatatypeProperty ;
+    rdfs:label "来源文件与表号"@zh .
+
+ur:timeBasis a owl:DatatypeProperty ;
+    rdfs:label "时间基准"@zh .
+

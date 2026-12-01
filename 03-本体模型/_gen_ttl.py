@@ -110,8 +110,9 @@ BASIC_Q = [("BuiltUpArea", "建成区面积"), ("PermanentPopulation", "常住�
            ("AverageDailyWaterSupply", "平均日供水量"), ("ProjectsUnderConstruction", "在建项目数量"),
            ("VehicleTravelSpeed", "机动车行驶速度")]
 # 受控词表 / 规则族 / 问题深化类（§2.9.2–2.9.4 / §2.10.2）——无显式父类，作支撑类
+# 2026-12-01 大王拍板 B 案：CalculationRule 正式入主 TBox，承载 18 个计算规则层数据属性
 AUX_TOP = [("FormulaType", "公式类型"), ("CollectionMethod", "采集方式"), ("TreatmentType", "整治类型"),
-           ("EvaluationRule", "评价规则"), ("ProblemCause", "问题病因"), ("TemporalTrend", "时序趋势"),
+           ("EvaluationRule", "评价规则"), ("CalculationRule", "计算规则"), ("ProblemCause", "问题病因"), ("TemporalTrend", "时序趋势"),
            ("ProblemIndicatorMapping", "问题-指标映射"), ("CheckItem", "核查项"),
            # 2026-11-19 评价规则重构（甲-精简版）
            ("EvaluationMethod", "评价方法"), ("EvaluationOutput", "评价输出"),
@@ -126,7 +127,9 @@ VOCAB = {
     "TreatmentType": ["限时解决", "尽力解决"],
     # 2026-11-19 评价规则重构：算法/输出维度词表（未来加方式只加成员，不动类/属性）
     "EvaluationMethod": ["直接比较", "占比化", "均值化", "跨域组合"],
-    "EvaluationOutput": ["四级等级", "二元预警"],
+    # 2026-11-30 补档19项：新增"不适用"——手册无数值标准、大王 11-19 已批不做数值分档的
+    # R-N 定性型指标（20/21/24/25/26/55），评价输出写"不适用"，不套四档。
+    "EvaluationOutput": ["四级等级", "二元预警", "不适用"],
     # 2026-11-20 分尺度评级：英文 URI + 中文 label（D1 批复）
     "SpatialScale": [("BuildingScale", "建筑尺度"), ("QuarterScale", "小区尺度"),
                      ("CommunityScale", "社区尺度"), ("NeighborhoodScale", "街道尺度"),
@@ -271,6 +274,26 @@ DATA = {
     "checkItemType": ("核查项判定类型", ["CheckItem"], "string"),
     "checkItemThreshold": ("核查项阈值", ["CheckItem"], "string"),
     "checkItemUnit": ("核查项单位", ["CheckItem"], "string"),
+    # ---- 2026-12-01 大王拍板 B 案：计算规则层 18 属性正式入主 TBox（原仅计算规则 TTL 裸用） ----
+    # 定义域一律单类 CalculationRule，规避 2026-11-08「多定义域引发 RDFS 推理类型爆炸」硬教训①。
+    "calcForm": ("计算形态（R1–R6）", ["CalculationRule"], "string"),
+    "calcParadigm": ("判定范式（细类）", ["CalculationRule"], "string"),
+    "numeratorExpr": ("分子／被计数项", ["CalculationRule"], "string"),
+    "denominatorExpr": ("分母／基准量", ["CalculationRule"], "string"),
+    "formulaExpr": ("计算式原文", ["CalculationRule"], "string"),
+    "calcScope": ("统计范围／计算单元", ["CalculationRule"], "string"),
+    "timeBasis": ("时间基准", ["CalculationRule"], "string"),
+    "dataSourceNote": ("数据来源说明", ["CalculationRule"], "string"),
+    "dimensionUnit": ("计量单位／量纲", ["CalculationRule"], "string"),
+    "commonFactor": ("共性因子（F1–F9）", ["CalculationRule"], "string"),
+    "requiresGIS": ("是否需 GIS 空间计算", ["CalculationRule"], "boolean"),
+    "applicability": ("适用性限定", ["CalculationRule"], "string"),
+    "caliberCaveat": ("口径冲突／待核（原样保留）", ["CalculationRule"], "string"),
+    "calcBasisText": ("依据／阈值原文", ["CalculationRule"], "string"),
+    "sourceRef": ("来源文件与表号", ["CalculationRule"], "string"),
+    "calcStatus": ("状态标注", ["CalculationRule"], "string"),
+    "judgeThreshold": ("前置判定阈值", ["CalculationRule"], "string"),
+    "judgeExpr": ("前置判定表达式", ["CalculationRule"], "string"),
 }
 NO_DRIFT = set()  # 2026-10-10：orientation 已补入 属性与关系.md，无豁免项
 
@@ -456,7 +479,7 @@ for vt, vals in VOCAB.items():
         g.add((u, RDF.type, UR[vt]))
         g.add((u, RDFS.label, Literal(vlabel, lang="zh")))
 
-# ABox：核查项 CheckItem（57 个，2026-11-08）
+# ABox：核查项 CheckItem（59 个，2026-11-08 建 / 2026-11-30 指标7补2项）
 # 结构：(前缀, 指标序号, [(子项号, 中文名, 判定类型, 阈值, 单位), ...])
 # 住房按 2026 编号：1 结构 / 2 燃气 / 3 楼道 / 4 围护 / 5 管线 / 6 适老化 / 7 节能 / 8 数字化
 CI_GROUPS = [
@@ -501,6 +524,9 @@ CI_GROUPS = [
     ]),
     ("H7", 7, [
         ("1", "具备节能改造价值但尚未改造", "是否型", "", ""),
+        # 2026-11-30 大王批准补入：原台账 8.2/8.3 未映射，致指标7 子项OR(745) 与旗标(1012) 差 267 栋
+        ("2", "未进行节能改造", "是否型", "", ""),
+        ("3", "建筑外墙保温缺失或损坏", "是否型", "", ""),
     ]),
     ("H8", 8, [
         ("1", "不具备光纤入户条件", "是否型", "", ""),

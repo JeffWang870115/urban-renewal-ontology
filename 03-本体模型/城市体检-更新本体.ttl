@@ -303,6 +303,18 @@ ur:CI_H7_1 a ur:CheckItem ;
     ur:checkItemFor ur:Indicator_7 ;
     ur:checkItemType "是否型"@zh .
 
+ur:CI_H7_2 a ur:CheckItem ;
+    rdfs:label "未进行节能改造"@zh ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:checkItemFor ur:Indicator_7 ;
+    ur:checkItemType "是否型"@zh .
+
+ur:CI_H7_3 a ur:CheckItem ;
+    rdfs:label "建筑外墙保温缺失或损坏"@zh ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:checkItemFor ur:Indicator_7 ;
+    ur:checkItemType "是否型"@zh .
+
 ur:CI_H8_1 a ur:CheckItem ;
     rdfs:label "不具备光纤入户条件"@zh ;
     ur:basedOn ur:Policy_2026_16 ;
@@ -439,6 +451,9 @@ ur:EvaluationMethod_直接比较 a ur:EvaluationMethod ;
 
 ur:EvaluationMethod_跨域组合 a ur:EvaluationMethod ;
     rdfs:label "跨域组合"@zh .
+
+ur:EvaluationOutput_不适用 a ur:EvaluationOutput ;
+    rdfs:label "不适用"@zh .
 
 ur:EvaluationOutput_二元预警 a ur:EvaluationOutput ;
     rdfs:label "二元预警"@zh .
@@ -613,6 +628,11 @@ ur:agingAdaptationNeed a owl:DatatypeProperty ;
     rdfs:domain ur:Building ;
     rdfs:range xsd:boolean .
 
+ur:applicability a owl:DatatypeProperty ;
+    rdfs:label "适用性限定"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:appliesToScale a owl:ObjectProperty ;
     rdfs:label "适用空间尺度"@zh ;
     rdfs:domain ur:EvaluationReference ;
@@ -683,6 +703,36 @@ ur:buildingNature a owl:DatatypeProperty ;
     rdfs:domain ur:Building ;
     rdfs:range xsd:string .
 
+ur:calcBasisText a owl:DatatypeProperty ;
+    rdfs:label "依据／阈值原文"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:calcForm a owl:DatatypeProperty ;
+    rdfs:label "计算形态（R1–R6）"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:calcParadigm a owl:DatatypeProperty ;
+    rdfs:label "判定范式（细类）"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:calcScope a owl:DatatypeProperty ;
+    rdfs:label "统计范围／计算单元"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:calcStatus a owl:DatatypeProperty ;
+    rdfs:label "状态标注"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:caliberCaveat a owl:DatatypeProperty ;
+    rdfs:label "口径冲突／待核（原样保留）"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:carOwnership a owl:DatatypeProperty ;
     rdfs:label "小汽车拥有量"@zh ;
     rdfs:domain ur:Community ;
@@ -738,6 +788,11 @@ ur:collectionMethod a owl:DatatypeProperty ;
     rdfs:domain ur:DataObject ;
     rdfs:range xsd:string .
 
+ur:commonFactor a owl:DatatypeProperty ;
+    rdfs:label "共性因子（F1–F9）"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:communityCount a owl:DatatypeProperty ;
     rdfs:label "社区数量"@zh ;
     rdfs:domain ur:Neighborhood ;
@@ -779,6 +834,11 @@ ur:dataSource a owl:DatatypeProperty ;
     rdfs:domain ur:DataObject ;
     rdfs:range xsd:string .
 
+ur:dataSourceNote a owl:DatatypeProperty ;
+    rdfs:label "数据来源说明"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:definition a owl:DatatypeProperty ;
     rdfs:label "口径定义"@zh ;
     rdfs:domain ur:DataObject ;
@@ -788,6 +848,11 @@ ur:demolishedStatus a owl:DatatypeProperty ;
     rdfs:label "被擅自拆除状态"@zh ;
     rdfs:domain ur:HistoricBlockBuilding ;
     rdfs:range xsd:boolean .
+
+ur:denominatorExpr a owl:DatatypeProperty ;
+    rdfs:label "分母／基准量"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
 
 ur:derivedFrom a owl:ObjectProperty ;
     rdfs:label "由…导出"@zh ;
@@ -802,6 +867,11 @@ ur:digitalRetrofitNeed a owl:DatatypeProperty ;
 ur:dilapidatedStatus a owl:DatatypeProperty ;
     rdfs:label "危旧状态"@zh ;
     rdfs:domain ur:Union_dilapidatedStatus_dom ;
+    rdfs:range xsd:string .
+
+ur:dimensionUnit a owl:DatatypeProperty ;
+    rdfs:label "计量单位／量纲"@zh ;
+    rdfs:domain ur:CalculationRule ;
     rdfs:range xsd:string .
 
 ur:direction a owl:DatatypeProperty ;
@@ -919,6 +989,11 @@ ur:formula a owl:DatatypeProperty ;
     rdfs:domain ur:Indicator ;
     rdfs:range xsd:string .
 
+ur:formulaExpr a owl:DatatypeProperty ;
+    rdfs:label "计算式原文"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:fundedBy a owl:ObjectProperty ;
     rdfs:label "由…出资"@zh ;
     rdfs:domain ur:RenewalProject ;
@@ -1009,6 +1084,16 @@ ur:involves a owl:ObjectProperty ;
     rdfs:domain ur:NegativeEvent ;
     rdfs:range ur:Union_involves_rng .
 
+ur:judgeExpr a owl:DatatypeProperty ;
+    rdfs:label "前置判定表达式"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
+ur:judgeThreshold a owl:DatatypeProperty ;
+    rdfs:label "前置判定阈值"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:judgementValue a owl:DatatypeProperty ;
     rdfs:label "指标判断值"@zh ;
     rdfs:domain ur:IndicatorJudgement ;
@@ -1073,6 +1158,11 @@ ur:nonCompliantWalkwayLength a owl:DatatypeProperty ;
     rdfs:label "不达标步行道长度"@zh ;
     rdfs:domain ur:ResidentialQuarter ;
     rdfs:range xsd:decimal .
+
+ur:numeratorExpr a owl:DatatypeProperty ;
+    rdfs:label "分子／被计数项"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
 
 ur:occursIn a owl:ObjectProperty ;
     rdfs:label "发生于"@zh ;
@@ -1205,6 +1295,11 @@ ur:renovationStatus a owl:DatatypeProperty ;
     rdfs:domain ur:Union_renovationStatus_dom ;
     rdfs:range xsd:string .
 
+ur:requiresGIS a owl:DatatypeProperty ;
+    rdfs:label "是否需 GIS 空间计算"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:boolean .
+
 ur:residentPopulation a owl:DatatypeProperty ;
     rdfs:label "常住人口"@zh ;
     rdfs:domain ur:SpatialUnit ;
@@ -1255,6 +1350,11 @@ ur:smartSecurity a owl:DatatypeProperty ;
     rdfs:domain ur:ResidentialQuarter ;
     rdfs:range xsd:boolean .
 
+ur:sourceRef a owl:DatatypeProperty ;
+    rdfs:label "来源文件与表号"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
+
 ur:sourceScope a owl:DatatypeProperty ;
     rdfs:label "来源口径"@zh ;
     rdfs:domain ur:EvaluationReference ;
@@ -1274,6 +1374,11 @@ ur:threshold a owl:DatatypeProperty ;
     rdfs:label "阈值/标准值"@zh ;
     rdfs:domain ur:Indicator ;
     rdfs:range xsd:decimal .
+
+ur:timeBasis a owl:DatatypeProperty ;
+    rdfs:label "时间基准"@zh ;
+    rdfs:domain ur:CalculationRule ;
+    rdfs:range xsd:string .
 
 ur:totalFloorArea a owl:DatatypeProperty ;
     rdfs:label "总建筑面积"@zh ;
@@ -2235,20 +2340,6 @@ ur:Indicator_51 a ur:Indicator ;
     ur:orientation "正向"@zh ;
     ur:unit "%"@zh .
 
-ur:Indicator_7 a ur:Indicator ;
-    rdfs:label "需要进行节能改造的住宅数量"@zh ;
-    rdfs:comment "原始状态：基本确认；来源：附件1【待核】；手册表1"@zh ;
-    ur:basedOn ur:Policy_2026_16 ;
-    ur:code "7" ;
-    ur:computedFrom ur:Building ;
-    ur:formula "count(住宅，节能改造需求=是)"@zh ;
-    ur:inCategory ur:功能完备 ;
-    ur:inDimension ur:HousingDimension ;
-    ur:measures ur:Building ;
-    ur:name "需要进行节能改造的住宅数量"@zh ;
-    ur:orientation "逆向"@zh ;
-    ur:unit "栋"@zh .
-
 ur:InfantCareFacility a owl:Class ;
     rdfs:label "婴幼儿托育设施"@zh ;
     rdfs:subClassOf ur:FacilityObject ;
@@ -2326,9 +2417,6 @@ ur:管理健全 a ur:IndicatorCategory ;
     ur:belongsToDimension ur:CommunityDimension,
         ur:ResidentialQuarterDimension .
 
-ur:EvaluationOutput a owl:Class ;
-    rdfs:label "评价输出"@zh .
-
 ur:HeritageObject a owl:Class ;
     rdfs:label "历史文化保护实体"@zh ;
     rdfs:subClassOf ur:DataObject .
@@ -2385,6 +2473,9 @@ ur:环境宜居 a ur:IndicatorCategory ;
     ur:belongsToDimension ur:CommunityDimension,
         ur:ResidentialQuarterDimension .
 
+ur:EvaluationOutput a owl:Class ;
+    rdfs:label "评价输出"@zh .
+
 ur:Indicator_2 a ur:Indicator ;
     rdfs:label "存在燃气安全隐患的住宅数量"@zh ;
     rdfs:comment "原始状态：基本确认；来源：附件1【待核】；手册表1"@zh ;
@@ -2410,6 +2501,20 @@ ur:Indicator_5 a ur:Indicator ;
     ur:inDimension ur:HousingDimension ;
     ur:measures ur:Building ;
     ur:name "存在管线管道破损的住宅数量"@zh ;
+    ur:orientation "逆向"@zh ;
+    ur:unit "栋"@zh .
+
+ur:Indicator_7 a ur:Indicator ;
+    rdfs:label "需要进行节能改造的住宅数量"@zh ;
+    rdfs:comment "原始状态：基本确认；来源：附件1【待核】；手册表1"@zh ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:code "7" ;
+    ur:computedFrom ur:Building ;
+    ur:formula "count(住宅，节能改造需求=是)"@zh ;
+    ur:inCategory ur:功能完备 ;
+    ur:inDimension ur:HousingDimension ;
+    ur:measures ur:Building ;
+    ur:name "需要进行节能改造的住宅数量"@zh ;
     ur:orientation "逆向"@zh ;
     ur:unit "栋"@zh .
 
@@ -2657,6 +2762,9 @@ ur:AssessmentResult a owl:Class ;
 
 ur:IndicatorCategory a owl:Class ;
     rdfs:label "指标分类"@zh .
+
+ur:CalculationRule a owl:Class ;
+    rdfs:label "计算规则"@zh .
 
 ur:FacilityObject a owl:Class ;
     rdfs:label "设施对象"@zh ;

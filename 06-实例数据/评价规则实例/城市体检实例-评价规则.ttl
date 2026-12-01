@@ -454,13 +454,13 @@ ur:RB_I33_一般 a ur:RatingBand ;
     ur:bandLabel "一般"@zh ;
     ur:bandLower 15.0 ;
     ur:bandUpper 20.0 ;
-    ur:includeLower true ;
-    ur:includeUpper false .
+    ur:includeLower false ;
+    ur:includeUpper true .
 
 ur:RB_I33_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
     ur:bandLower 20.0 ;
-    ur:includeLower true ;
+    ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_I33_很好 a ur:RatingBand ;
@@ -473,13 +473,13 @@ ur:RB_I33_较好 a ur:RatingBand ;
     ur:bandLabel "较好"@zh ;
     ur:bandLower 10.0 ;
     ur:bandUpper 15.0 ;
-    ur:includeLower true ;
-    ur:includeUpper false .
+    ur:includeLower false ;
+    ur:includeUpper true .
 
 ur:RB_I34_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
     ur:bandLower 0.0 ;
-    ur:includeLower true ;
+    ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_I34_很好 a ur:RatingBand ;
@@ -491,7 +491,7 @@ ur:RB_I34_很好 a ur:RatingBand ;
 ur:RB_I35_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
     ur:bandLower 0.0 ;
-    ur:includeLower true ;
+    ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_I35_很好 a ur:RatingBand ;
@@ -556,13 +556,13 @@ ur:RB_I39_一般 a ur:RatingBand ;
     ur:bandLabel "一般"@zh ;
     ur:bandLower 48.0 ;
     ur:bandUpper 60.0 ;
-    ur:includeLower true ;
-    ur:includeUpper false .
+    ur:includeLower false ;
+    ur:includeUpper true .
 
 ur:RB_I39_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
     ur:bandLower 60.0 ;
-    ur:includeLower true ;
+    ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_I39_很好 a ur:RatingBand ;
@@ -575,13 +575,13 @@ ur:RB_I39_较好 a ur:RatingBand ;
     ur:bandLabel "较好"@zh ;
     ur:bandLower 36.0 ;
     ur:bandUpper 48.0 ;
-    ur:includeLower true ;
-    ur:includeUpper false .
+    ur:includeLower false ;
+    ur:includeUpper true .
 
 ur:RB_I42_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
     ur:bandLower 0.0 ;
-    ur:includeLower true ;
+    ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_I42_很好 a ur:RatingBand ;

@@ -1,0 +1,48 @@
+# 指标22 公园绿化活动场地 · 业务枚举词表（2026-12-01 大王拍板）
+# 定位：业务可配置资产。年度体检若调整枚举，只改本文件的 values + version + effective_from + change_log，
+#       不改生成器 / 执行器 / 映射配置 / 主TTL；改后重跑 13 项数据生成器与离线执行器即可生效。
+# 口径来源：大王 2026-12-01 拍板；属业务约定【模拟口径·非标准原文】，不得冒充标准条文。
+version: v1
+effective_from: "2026-12-01"
+status: 生效
+owner: 城市体检业务口径维护（大王 2026-12-01 拍板）
+source_note: 大王2026-12-01拍板；年度体检可按业务维护；非标准原文
+scope:
+  indicator: 22
+  indicator_name: 公园绿化活动场地服务半径覆盖率
+  target_file: mock补充-13项-v1.json
+  fields:
+    - facility_type
+    - problem
+
+maintenance:
+  authority: 本文件为枚举唯一权威；生成器与执行器只读取、不内置这些值
+  change_rule: 年度新增/停用枚举值，改 values 并同步 version、effective_from、change_log；停用值保留在历史行，不直接抹除
+  procedure:
+    - 改本文件 values（保持唯一、非空）并递增 version、改 effective_from
+    - 在 change_log 追加一行，写明生效日期与变更内容
+    - 重跑 06-实例数据/执行器/_gen_补充数据13项_v1.py（刷新 mock补充-13项-v1.json）
+    - 重跑 06-实例数据/执行器/_gen_执行器_v1.py（枚举校验 + 指纹 + 产物刷新）
+  negative_guard: 枚举值不在本文件时，生成器与执行器均在写盘前早停；执行器可用 --vocab 指向年度版词表做负向测试
+
+fields:
+  facility_type:
+    label: 设施类型
+    allow_empty: false
+    values:
+      - 公园绿地
+      - 绿化活动场地
+    note: 设施清单每行必填且唯一
+  problem:
+    label: 存在问题
+    allow_empty: true
+    values:
+      - 面积未达标
+      - 布局不均衡
+      - 其他问题
+    note: 可为空（源清单未填报时不臆造）；每行最多一个值
+
+change_log:
+  - date: "2026-12-01"
+    version: v1
+    note: 初始拍板；设施类型2值、存在问题3值；本年度源清单7处设施的存在问题均为空

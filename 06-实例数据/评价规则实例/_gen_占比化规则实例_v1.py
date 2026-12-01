@@ -57,12 +57,20 @@ ROWS = [
  (10,'未达标配建婴幼儿托育设施的社区数量','托育设施未达标社区占比%','占比化','逆向',404,100,23.04,
   [('很好',None,20.74,False,False),('较好',20.74,23.04,True,False),('一般',23.04,25.34,True,False),('不足',25.34,None,True,False)]),
  # ⚠️ 自评表序号12「小学学位缺口数」2026 版亦已删（yaml 无独立编号，见项目记录"幼儿园12/小学缺口13 不在2026五十五项"），跳过。
- (11,'停车泊位缺口数','每小区停车泊位缺口数','均值化','逆向',58635,145.136,86,
-  [('很好',None,77.3,False,False),('较好',77.3,86.2,True,False),('一般',86.2,96.5,True,False),('不足',96.5,None,True,False)]),
+ # 11-27 大王定稿：我方指标11「停车泊位存在较大缺口的小区数（个）」= 较大缺口小区数÷全市总小区数（占比化，逆向）。
+ # 旧行按自评表序号11「停车泊位缺口数（每小区均值化）」错位挂接，已废止（见项目总纲 2026-11-27 变更行）。
+ # 四档为本项目自定：25% 是计算层「较大缺口」判据，50%/75% 为其等距延伸；非自评表原值，不冒充标准依据。
+ # 样本市脱敏实测 277/404=68.56% → 落「一般」；参考值锚点 50（等距中点，非全国平均）。
+ (11,'停车泊位存在较大缺口的小区数（个）','较大缺口小区占比% = 缺口小区数÷全市总小区数×100%','占比化','逆向',277,68.56,50,
+  [('很好',None,25,False,False),('较好',25,50,True,False),('一般',50,75,True,False),('不足',75,None,True,False)]),
  (12,'新能源汽车充电桩缺口数','每小区充电桩缺口数','均值化','逆向',7019,17.3738,9,
   [('很好',None,8,False,False),('较好',8,9,True,False),('一般',9,10,True,False),('不足',10,None,True,False)]),
- (13,'未配建电动自行车充电设施的小区数量','电动车充电未配建小区占比%','占比化','逆向',77,19.06,None,
-  [('很好',None,None,False,False),('较好',None,None,False,False),('一般',None,None,False,False),('不足',None,None,False,False)]),
+ # 11-27 大王核定：社区数据.xlsx X列（2025编号16）53/53 社区全覆盖（28 社区为0、25 社区有值、Σ=77），
+ # 不存在底表缺失；分母仍取全市小区 404 → 19.06%。原自评表该行无四档，故本项目自定。
+ # 锚点 20% 取同类设施未达标占比全国均值 20.27%（本文件指标9行）取整；档距沿用自评表占比化
+ # "参考值±10%相对区间"（本文件指标14/16/17/18行）→ 18/20/22；非自评表原值、非标准依据。
+ (13,'未配建电动自行车充电设施的小区数量','电动车充电未配建小区占比%','占比化','逆向',77,19.06,20,
+  [('很好',None,18,False,False),('较好',18,20,True,False),('一般',20,22,True,False),('不足',22,None,True,False)]),
  (14,'未达标配建公共活动场地的社区数量','公共活动场地未达标社区占比%','占比化','逆向',113,27.97,18.34,
   [('很好',None,16.5,False,False),('较好',16.5,18.34,True,False),('一般',18.34,20.17,True,False),('不足',20.17,None,True,False)]),
  (15,'不达标的步行道长度','不达标步行道长度占比% = 不达标长度/区域面积','占比化','逆向',428.77,3.57,3.57,
@@ -108,22 +116,38 @@ def build():
 
         # 规则
         g.add((rule, RDF.type, UR.EvaluationRule))
-        g.add((rule, RDFS.label, Literal(f'指标{seq}{name}{method}评价规则【地方实操】', lang='zh')))
+        g.add((rule, RDFS.label, Literal(
+            f'指标{seq}{name}{method}评价规则【本项目自定·11-27大王授权】' if seq in (11, 13)
+            else f'指标{seq}{name}{method}评价规则【地方实操】', lang='zh')))
         g.add((rule, UR.evaluates, ind))
         g.add((rule, UR.evaluationMethod, method_u))
         g.add((rule, UR.evaluationOutput, UR.EvaluationOutput_四级等级))
         g.add((rule, UR.usesReference, ref))
         n_rule += 1
 
-        # 参考值（地方口径）
+        # 参考值（地方口径）——11-27 指标11 由大王授权本项目自定四档，非自评表原值，来源标注单独分流
         g.add((ref, RDF.type, UR.EvaluationReference))
-        g.add((ref, RDFS.label, Literal(f'指标{seq}{name}自评表四档参考【地方实操·待核】', lang='zh')))
+        if seq == 11:
+            g.add((ref, RDFS.label, Literal(f'指标{seq}{name}四档参考【本项目自定·大王11-27授权】', lang='zh')))
+        elif seq == 13:
+            g.add((ref, RDFS.label, Literal(f'指标{seq}{name}四档参考【本项目自定·大王11-27授权】', lang='zh')))
+        else:
+            g.add((ref, RDFS.label, Literal(f'指标{seq}{name}自评表四档参考【地方实操·待核】', lang='zh')))
         g.add((ref, UR.forIndicator, ind))
-        g.add((ref, UR.sourceScope, Literal('样本市自评表2025口径', lang='zh')))
+        g.add((ref, UR.sourceScope, Literal(
+            '本项目自定·25%计算判据等距延伸（2026-11-27大王授权，非自评表原值）' if seq == 11
+            else '本项目自定·同类设施均值20.27%取整20%＋±10%相对档距（2026-11-27大王授权，非自评表原值）' if seq == 13
+            else '样本市自评表2025口径', lang='zh')))
         g.add((ref, UR.appliesToScale, UR.SpatialScale_DistrictScale))  # 2026-11-20 分尺度：自评表=全市总账口径
         g.add((ref, UR.validPeriod, Literal('2025', lang='zh')))
         g.add((ref, UR.direction, Literal(direction, lang='zh')))
-        g.add((ref, UR.basedOn, UR[LOCAL_BASIS]))
+        if seq == 11:
+            # 不冒充自评表依据：写本项目自定说明字面量，不挂 Policy_样本市自评表2025
+            g.add((ref, UR.basedOn, Literal('本项目自定（2026-11-27大王授权）：25%判据+50%/75%等距延伸', lang='zh')))
+        elif seq == 13:
+            g.add((ref, UR.basedOn, Literal('本项目自定（2026-11-27大王授权）：同类设施均值20.27%取整20%，档距18/20/22', lang='zh')))
+        else:
+            g.add((ref, UR.basedOn, UR[LOCAL_BASIS]))
         if avg is not None:
             g.add((ref, UR.referenceValue, Literal(avg, datatype=XSD.decimal)))
         n_ref += 1
@@ -186,6 +210,42 @@ def verify(g, tbox):
     print(f'  [脱敏] 精确真值泄漏 {len(leak)} 处 {"OK" if not leak else "FAIL:"+str(leak[:5])}'); ok &= not leak
     assert magnitude(0)=='小于1' and magnitude(255)=='百级' and magnitude(58635)=='万级'
     print('  [负向测试] OK')
+    # 11-27 指标11 四档定稿断言（大王授权本项目自定）
+    er11 = UR['ER_P11']; ref11 = UR['ERef_P11']
+    def chk11(c, m):
+        nonlocal ok
+        print(('  [OK] ' if c else '  [FAIL] ') + m); ok = ok and c
+    chk11(G.value(er11, UR.evaluationMethod) == UR['EvaluationMethod_占比化'],
+          '指标11 方法=占比化（旧均值化已废）')
+    chk11('自定' in str(G.value(er11, RDFS.label)), '指标11 规则标注本项目自定')
+    chk11('自定' in str(G.value(ref11, UR.sourceScope)), '指标11 来源标注非自评表')
+    chk11(G.value(ref11, UR.basedOn) != UR['Policy_样本市自评表2025'],
+          '指标11 不挂自评表依据（负向测试）')
+    bands11 = {}
+    for b in G.objects(ref11, UR.hasRatingBand):
+        bands11[str(G.value(b, UR.bandLabel))] = (
+            G.value(b, UR.bandLower), G.value(b, UR.bandUpper))
+    chk11(bands11.get('很好') == (None, __import__('rdflib').Literal(25, datatype=__import__('rdflib').XSD.decimal))
+          or (bands11.get('很好') and float(bands11['很好'][1]) == 25), '指标11 很好上界=25')
+    chk11(float(bands11['较好'][0]) == 25 and float(bands11['较好'][1]) == 50, '指标11 较好=25–50')
+    chk11(float(bands11['一般'][0]) == 50 and float(bands11['一般'][1]) == 75, '指标11 一般=50–75')
+    chk11(float(bands11['不足'][0]) == 75 and bands11['不足'][1] is None, '指标11 不足≥75')
+    # 11-27 指标13 四档落定断言（社区表 X列全覆盖，大王授权自定）
+    er13 = UR['ER_P13']; ref13 = UR['ERef_P13']
+    chk11('自定' in str(G.value(er13, RDFS.label)), '指标13 规则标注本项目自定')
+    chk11('自定' in str(G.value(ref13, UR.sourceScope)), '指标13 来源标注非自评表')
+    chk11(G.value(ref13, UR.basedOn) != UR['Policy_样本市自评表2025'],
+          '指标13 不挂自评表依据（负向测试）')
+    chk11(float(G.value(ref13, UR.referenceValue)) == 20, '指标13 参考值锚点=20')
+    bands13 = {}
+    for b in G.objects(ref13, UR.hasRatingBand):
+        bands13[str(G.value(b, UR.bandLabel))] = (
+            G.value(b, UR.bandLower), G.value(b, UR.bandUpper))
+    chk11(bands13.get('很好') and bands13['很好'][1] is not None and float(bands13['很好'][1]) == 18,
+          '指标13 很好上界=18')
+    chk11(float(bands13['较好'][0]) == 18 and float(bands13['较好'][1]) == 20, '指标13 较好=18–20')
+    chk11(float(bands13['一般'][0]) == 20 and float(bands13['一般'][1]) == 22, '指标13 一般=20–22')
+    chk11(float(bands13['不足'][0]) == 22 and bands13['不足'][1] is None, '指标13 不足≥22')
     return ok
 
 

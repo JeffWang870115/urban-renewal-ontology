@@ -1,0 +1,2448 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ur: <https://ontology.cset-digital.cn/urban-renewal#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ur:DR_sample_I1 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I1 ;
+    ur:ratioOf "结构隐患住宅占比%"@zh .
+
+ur:DR_sample_I10 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I10 ;
+    ur:ratioOf "托育设施未达标社区占比%"@zh .
+
+ur:DR_sample_I11 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I11 ;
+    ur:ratioOf "较大缺口小区占比% = 缺口小区数÷全市总小区数×100%"@zh .
+
+ur:DR_sample_I12 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I12 ;
+    ur:ratioOf "每小区充电桩缺口数"@zh .
+
+ur:DR_sample_I13 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I13 ;
+    ur:ratioOf "电动车充电未配建小区占比%"@zh .
+
+ur:DR_sample_I14 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I14 ;
+    ur:ratioOf "公共活动场地未达标社区占比%"@zh .
+
+ur:DR_sample_I15 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I15 ;
+    ur:ratioOf "不达标步行道长度占比% = 不达标长度/区域面积"@zh .
+
+ur:DR_sample_I16 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I16 ;
+    ur:ratioOf "未垃圾分类小区占比%"@zh .
+
+ur:DR_sample_I17 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I17 ;
+    ur:ratioOf "未物业管理小区占比%"@zh .
+
+ur:DR_sample_I18 a ur:DerivedRatio ;
+    ur:derivedFrom ur:AR_sample_I18 ;
+    ur:ratioOf "智慧化改造小区占比%"@zh .
+
+ur:DR_sample_I2 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I2 ;
+    ur:ratioOf "燃气隐患住宅占比%"@zh .
+
+ur:DR_sample_I3 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I3 ;
+    ur:ratioOf "楼道隐患住宅占比%"@zh .
+
+ur:DR_sample_I4 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I4 ;
+    ur:ratioOf "围护隐患住宅占比%"@zh .
+
+ur:DR_sample_I5 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I5 ;
+    ur:ratioOf "管线破损住宅占比%"@zh .
+
+ur:DR_sample_I6 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I6 ;
+    ur:ratioOf "适老化改造住宅占比%"@zh .
+
+ur:DR_sample_I7 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I7 ;
+    ur:ratioOf "节能改造住宅占比%"@zh .
+
+ur:DR_sample_I8 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I8 ;
+    ur:ratioOf "数字化改造住宅占比%"@zh .
+
+ur:DR_sample_I9 a ur:DerivedRatio ;
+    rdfs:comment "分母=3599（楼栋表序号上限，大王2026-11-19拍板）；精确比值见本地对照表"@zh ;
+    ur:derivedFrom ur:AR_sample_I9 ;
+    ur:ratioOf "养老设施未达标社区占比%"@zh .
+
+ur:ER_I27 a ur:EvaluationRule ;
+    rdfs:label "指标27绿道服务半径覆盖率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_27 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I27 .
+
+ur:ER_I28 a ur:EvaluationRule ;
+    rdfs:label "指标28新增各类体育场地面积四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_28 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I28 .
+
+ur:ER_I30 a ur:EvaluationRule ;
+    rdfs:label "指标30城市道路网密度四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_30 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I30 .
+
+ur:ER_I31 a ur:EvaluationRule ;
+    rdfs:label "指标31新建建筑中绿色建筑占比四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_31 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I31 .
+
+ur:ER_I32 a ur:EvaluationRule ;
+    rdfs:label "指标32历史文化街区、历史建筑挂牌建档率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_32 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I32 .
+
+ur:ER_I33 a ur:EvaluationRule ;
+    rdfs:label "指标33历史建筑空置率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_33 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I33 .
+
+ur:ER_I34 a ur:EvaluationRule ;
+    rdfs:label "指标34历史文化资源遭受破坏的负面事件数四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_34 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I34 .
+
+ur:ER_I35 a ur:EvaluationRule ;
+    rdfs:label "指标35擅自拆除历史文化街区内建筑物、构筑物的数量四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_35 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I35 .
+
+ur:ER_I37 a ur:EvaluationRule ;
+    rdfs:label "指标37城市高峰期机动车平均速度四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_37 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I37 .
+
+ur:ER_I38 a ur:EvaluationRule ;
+    rdfs:label "指标38轨道站点周边覆盖通勤比例四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_38 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I38 .
+
+ur:ER_I39 a ur:EvaluationRule ;
+    rdfs:label "指标39公租房保障最长轮候时间四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_39 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I39 .
+
+ur:ER_I42 a ur:EvaluationRule ;
+    rdfs:label "指标42房屋市政工程生产安全事故死亡率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_42 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I42 .
+
+ur:ER_I44 a ur:EvaluationRule ;
+    rdfs:label "指标44应急水源供水保障率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_44 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I44 .
+
+ur:ER_I48 a ur:EvaluationRule ;
+    rdfs:label "指标48城市消防站服务半径覆盖率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_48 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I48 .
+
+ur:ER_I49 a ur:EvaluationRule ;
+    rdfs:label "指标49存量应急避难场所改造个数四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_49 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I49 .
+
+ur:ER_I51 a ur:EvaluationRule ;
+    rdfs:label "指标51建筑施工危险性较大的分部分项工程安全监测覆盖率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_51 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I51 .
+
+ur:ER_I52 a ur:EvaluationRule ;
+    rdfs:label "指标52高层民用建筑智能化火灾监测预警覆盖率四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_52 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I52 .
+
+ur:ER_I53 a ur:EvaluationRule ;
+    rdfs:label "指标53城市运行管理服务智慧化水平四级评价规则"@zh ;
+    ur:evaluates ur:Indicator_53 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_I53 .
+
+ur:ER_N19 a ur:EvaluationRule ;
+    rdfs:label "指标19中学服务半径覆盖率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_19 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N19 .
+
+ur:ER_N20 a ur:EvaluationRule ;
+    rdfs:label "指标20未达标配建的多功能运动场地数量评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_20 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_N21 a ur:EvaluationRule ;
+    rdfs:label "指标21未达标配建的文化活动中心数量评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_21 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_N22 a ur:EvaluationRule ;
+    rdfs:label "指标22公园绿化活动场地服务半径覆盖率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_22 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N22 .
+
+ur:ER_N23 a ur:EvaluationRule ;
+    rdfs:label "指标23存在乱停乱放车辆问题的道路数量评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_23 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N23 .
+
+ur:ER_N24 a ur:EvaluationRule ;
+    rdfs:label "指标24需要更新改造的老旧商业街区数量评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_24 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_N25 a ur:EvaluationRule ;
+    rdfs:label "指标25需要更新改造的老旧厂区数量评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_25 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_N26 a ur:EvaluationRule ;
+    rdfs:label "指标26需要更新改造的老旧生活街区数量评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_26 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_N29 a ur:EvaluationRule ;
+    rdfs:label "指标29人均公共文化设施面积评价规则【手册原文·评价标准建议2026附件一【标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_29 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N29 .
+
+ur:ER_N36 a ur:EvaluationRule ;
+    rdfs:label "指标36各类保护对象增加数量评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_36 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N36 .
+
+ur:ER_N40 a ur:EvaluationRule ;
+    rdfs:label "指标40城中村改造完成率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_40 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N40 .
+
+ur:ER_N41 a ur:EvaluationRule ;
+    rdfs:label "指标41城市危旧房改造完成率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_41 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N41 .
+
+ur:ER_N43 a ur:EvaluationRule ;
+    rdfs:label "指标43城市排水防涝应急抢险能力评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_43 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N43 .
+
+ur:ER_N45 a ur:EvaluationRule ;
+    rdfs:label "指标45\"平急两用\"公共基础设施数量评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_45 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N45 .
+
+ur:ER_N46 a ur:EvaluationRule ;
+    rdfs:label "指标46城市危旧桥梁数量评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_46 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N46 .
+
+ur:ER_N47 a ur:EvaluationRule ;
+    rdfs:label "指标47老旧市政燃气管网年度改造完成率评价规则【手册原文·评价标准建议2026附件一【标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_47 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N47 .
+
+ur:ER_N50 a ur:EvaluationRule ;
+    rdfs:label "指标50城市生命线安全工程监测覆盖率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_50 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N50 .
+
+ur:ER_N54 a ur:EvaluationRule ;
+    rdfs:label "指标54问题整治率评价规则【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:evaluates ur:Indicator_54 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_N54 .
+
+ur:ER_N55 a ur:EvaluationRule ;
+    rdfs:label "指标55城市更新入库项目数评价规则【R-N定性型·大王2026-11-19已批不做数值分档（决策讨论v2 §一决策点E）】"@zh ;
+    ur:evaluates ur:Indicator_55 ;
+    ur:evaluationMethod ur:EvaluationMethod_直接比较 ;
+    ur:evaluationOutput ur:EvaluationOutput_不适用 .
+
+ur:ER_P1 a ur:EvaluationRule ;
+    rdfs:label "指标1存在结构安全隐患的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_1 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P1 .
+
+ur:ER_P10 a ur:EvaluationRule ;
+    rdfs:label "指标10未达标配建婴幼儿托育设施的社区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_10 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P10 .
+
+ur:ER_P11 a ur:EvaluationRule ;
+    rdfs:label "指标11停车泊位存在较大缺口的小区数（个）占比化评价规则【本项目自定·11-27大王授权】"@zh ;
+    ur:evaluates ur:Indicator_11 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P11 .
+
+ur:ER_P12 a ur:EvaluationRule ;
+    rdfs:label "指标12新能源汽车充电桩缺口数均值化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_12 ;
+    ur:evaluationMethod ur:EvaluationMethod_均值化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P12 .
+
+ur:ER_P13 a ur:EvaluationRule ;
+    rdfs:label "指标13未配建电动自行车充电设施的小区数量占比化评价规则【本项目自定·11-27大王授权】"@zh ;
+    ur:evaluates ur:Indicator_13 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P13 .
+
+ur:ER_P14 a ur:EvaluationRule ;
+    rdfs:label "指标14未达标配建公共活动场地的社区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_14 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P14 .
+
+ur:ER_P15 a ur:EvaluationRule ;
+    rdfs:label "指标15不达标的步行道长度占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_15 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P15 .
+
+ur:ER_P16 a ur:EvaluationRule ;
+    rdfs:label "指标16未实施生活垃圾分类的小区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_16 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P16 .
+
+ur:ER_P17 a ur:EvaluationRule ;
+    rdfs:label "指标17未实施物业管理的小区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_17 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P17 .
+
+ur:ER_P18 a ur:EvaluationRule ;
+    rdfs:label "指标18需要进行智慧化改造的小区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_18 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P18 .
+
+ur:ER_P2 a ur:EvaluationRule ;
+    rdfs:label "指标2存在燃气安全隐患的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_2 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P2 .
+
+ur:ER_P3 a ur:EvaluationRule ;
+    rdfs:label "指标3存在楼道安全隐患的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_3 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P3 .
+
+ur:ER_P4 a ur:EvaluationRule ;
+    rdfs:label "指标4存在围护安全隐患的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_4 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P4 .
+
+ur:ER_P5 a ur:EvaluationRule ;
+    rdfs:label "指标5存在管线管道破损的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_5 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P5 .
+
+ur:ER_P6 a ur:EvaluationRule ;
+    rdfs:label "指标6需要进行适老化改造的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_6 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P6 .
+
+ur:ER_P7 a ur:EvaluationRule ;
+    rdfs:label "指标7需要进行节能改造的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_7 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P7 .
+
+ur:ER_P8 a ur:EvaluationRule ;
+    rdfs:label "指标8需要进行数字化改造的住宅数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_8 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P8 .
+
+ur:ER_P9 a ur:EvaluationRule ;
+    rdfs:label "指标9未达标配建养老服务设施的社区数量占比化评价规则【地方实操】"@zh ;
+    ur:evaluates ur:Indicator_9 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:ERef_P9 .
+
+ur:SC_ER_I1_community a ur:EvaluationRule ;
+    rdfs:label "指标1结构隐患·社区尺度评价规则"@zh ;
+    ur:evaluates ur:Indicator_1 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:SC_ERef_I1_community .
+
+ur:SC_ER_I1_district a ur:EvaluationRule ;
+    rdfs:label "指标1结构隐患·城区尺度评价规则"@zh ;
+    ur:evaluates ur:Indicator_1 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:SC_ERef_I1_district .
+
+ur:SC_ER_I1_quarter a ur:EvaluationRule ;
+    rdfs:label "指标1结构隐患·小区尺度评价规则"@zh ;
+    ur:evaluates ur:Indicator_1 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:SC_ERef_I1_quarter .
+
+ur:SC_ER_I1_street a ur:EvaluationRule ;
+    rdfs:label "指标1结构隐患·街道尺度评价规则"@zh ;
+    ur:evaluates ur:Indicator_1 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
+    ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
+    ur:usesReference ur:SC_ERef_I1_street .
+
+ur:AR_sample_I1 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_1 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I10 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_10 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I11 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_11 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I12 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I13 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：量级1-99；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_13 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I14 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_14 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I15 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I16 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_16 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I17 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：量级1-99；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_17 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I18 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：量级1-99；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_18 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I2 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：量级1-99；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_2 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I3 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_3 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I4 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_4 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I5 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_5 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I6 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_6 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I7 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_7 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I8 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：千级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_8 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:AR_sample_I9 a ur:AssessmentResult ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    ur:assesses ur:UD_01 ;
+    ur:ofIndicator ur:Indicator_9 ;
+    ur:year "2025"^^xsd:gYear .
+
+ur:ERef_I27 a ur:EvaluationReference ;
+    rdfs:label "指标27绿道服务半径覆盖率评价标准（国家园林城市评选标准2022）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_园林城市评选2022 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_27 ;
+    ur:hasRatingBand ur:RB_I27_一般,
+        ur:RB_I27_不足,
+        ur:RB_I27_很好,
+        ur:RB_I27_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I28 a ur:EvaluationReference ;
+    rdfs:label "指标28新增各类体育场地面积评价标准（全国体育场地统计调查制度）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_体育场地统计制度 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_28 ;
+    ur:hasRatingBand ur:RB_I28_一般,
+        ur:RB_I28_不足,
+        ur:RB_I28_很好,
+        ur:RB_I28_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I30 a ur:EvaluationReference ;
+    rdfs:label "指标30城市道路网密度评价标准（中发〔2016〕6号）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_中发2016_6 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_30 ;
+    ur:hasRatingBand ur:RB_I30_一般,
+        ur:RB_I30_不足,
+        ur:RB_I30_很好,
+        ur:RB_I30_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I31 a ur:EvaluationReference ;
+    rdfs:label "指标31新建建筑中绿色建筑占比评价标准（城乡建设领域碳达峰实施方案）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_碳达峰实施方案 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_31 ;
+    ur:hasRatingBand ur:RB_I31_不足,
+        ur:RB_I31_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I32 a ur:EvaluationReference ;
+    rdfs:label "指标32历史文化街区、历史建筑挂牌建档率评价标准（中办国办加强历史文化保护传承意见）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_历史文化保护意见 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_32 ;
+    ur:hasRatingBand ur:RB_I32_不足,
+        ur:RB_I32_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I33 a ur:EvaluationReference ;
+    rdfs:label "指标33历史建筑空置率评价标准（住建部2022城市体检指标体系）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_体检指标体系2022 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_33 ;
+    ur:hasRatingBand ur:RB_I33_一般,
+        ur:RB_I33_不足,
+        ur:RB_I33_很好,
+        ur:RB_I33_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I34 a ur:EvaluationReference ;
+    rdfs:label "指标34历史文化资源遭受破坏的负面事件数评价标准（2026手册）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_34 ;
+    ur:hasRatingBand ur:RB_I34_不足,
+        ur:RB_I34_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I35 a ur:EvaluationReference ;
+    rdfs:label "指标35擅自拆除历史文化街区内建筑物、构筑物的数量评价标准（2026手册）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_35 ;
+    ur:hasRatingBand ur:RB_I35_不足,
+        ur:RB_I35_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I37 a ur:EvaluationReference ;
+    rdfs:label "指标37城市高峰期机动车平均速度评价标准（GB/T51328-2018）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_GBT51328_2018 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_37 ;
+    ur:hasRatingBand ur:RB_I37_一般,
+        ur:RB_I37_不足,
+        ur:RB_I37_很好,
+        ur:RB_I37_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I38 a ur:EvaluationReference ;
+    rdfs:label "指标38轨道站点周边覆盖通勤比例评价标准（中国主要城市通勤监测报告2022）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_通勤监测报告2022 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_38 ;
+    ur:hasRatingBand ur:RB_I38_一般,
+        ur:RB_I38_不足,
+        ur:RB_I38_很好,
+        ur:RB_I38_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I39 a ur:EvaluationReference ;
+    rdfs:label "指标39公租房保障最长轮候时间评价标准（建保〔2019〕55号）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_建保2019_55 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_39 ;
+    ur:hasRatingBand ur:RB_I39_一般,
+        ur:RB_I39_不足,
+        ur:RB_I39_很好,
+        ur:RB_I39_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I42 a ur:EvaluationReference ;
+    rdfs:label "指标42房屋市政工程生产安全事故死亡率评价标准（建质规〔2022〕2号）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_建质规2022_2 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_42 ;
+    ur:hasRatingBand ur:RB_I42_不足,
+        ur:RB_I42_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I44 a ur:EvaluationReference ;
+    rdfs:label "指标44应急水源供水保障率评价标准（GB50282-2016等）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_GB50282_2016 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_44 ;
+    ur:hasRatingBand ur:RB_I44_一般,
+        ur:RB_I44_不足,
+        ur:RB_I44_很好,
+        ur:RB_I44_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I48 a ur:EvaluationReference ;
+    rdfs:label "指标48城市消防站服务半径覆盖率评价标准（城市消防站建设标准）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_消防站建设标准 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_48 ;
+    ur:hasRatingBand ur:RB_I48_一般,
+        ur:RB_I48_不足,
+        ur:RB_I48_很好,
+        ur:RB_I48_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I49 a ur:EvaluationReference ;
+    rdfs:label "指标49存量应急避难场所改造个数评价标准（应急〔2023〕126号）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_应急2023_126 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_49 ;
+    ur:hasRatingBand ur:RB_I49_不足,
+        ur:RB_I49_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I51 a ur:EvaluationReference ;
+    rdfs:label "指标51建筑施工危险性较大的分部分项工程安全监测覆盖率评价标准（住建部令37号）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_住建部令37 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_51 ;
+    ur:hasRatingBand ur:RB_I51_一般,
+        ur:RB_I51_不足,
+        ur:RB_I51_很好,
+        ur:RB_I51_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I52 a ur:EvaluationReference ;
+    rdfs:label "指标52高层民用建筑智能化火灾监测预警覆盖率评价标准（2026手册）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_2026_16 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_52 ;
+    ur:hasRatingBand ur:RB_I52_不足,
+        ur:RB_I52_很好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_I53 a ur:EvaluationReference ;
+    rdfs:label "指标53城市运行管理服务智慧化水平评价标准（住建部一网统管通知）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_一网统管通知 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_53 ;
+    ur:hasRatingBand ur:RB_I53_一般,
+        ur:RB_I53_不足,
+        ur:RB_I53_很好,
+        ur:RB_I53_较好 ;
+    ur:sourceScope "标准口径"@zh ;
+    ur:validPeriod "2026"@zh .
+
+ur:ERef_N19 a ur:EvaluationReference ;
+    rdfs:label "指标19中学服务半径覆盖率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_19 ;
+    ur:hasRatingBand ur:RB_N19_一般,
+        ur:RB_N19_不足,
+        ur:RB_N19_很好,
+        ur:RB_N19_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_N22 a ur:EvaluationReference ;
+    rdfs:label "指标22公园绿化活动场地服务半径覆盖率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_22 ;
+    ur:hasRatingBand ur:RB_N22_一般,
+        ur:RB_N22_不足,
+        ur:RB_N22_很好,
+        ur:RB_N22_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_N23 a ur:EvaluationReference ;
+    rdfs:label "指标23存在乱停乱放车辆问题的道路数量四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    rdfs:comment "大王档位：0条 / 1~3条 / 4~10条 / >10条；整数计数用半开区间 [1,4)=1~3、[4,11)=4~10、≥11=>10"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_23 ;
+    ur:hasRatingBand ur:RB_N23_一般,
+        ur:RB_N23_不足,
+        ur:RB_N23_很好,
+        ur:RB_N23_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 条"@zh .
+
+ur:ERef_N29 a ur:EvaluationReference ;
+    rdfs:label "指标29人均公共文化设施面积四档参考【手册原文·评价标准建议2026附件一【标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_评价标准建议2026 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_29 ;
+    ur:hasRatingBand ur:RB_N29_一般,
+        ur:RB_N29_不足,
+        ur:RB_N29_很好,
+        ur:RB_N29_较好 ;
+    ur:sourceScope "手册原文·评价标准建议2026附件一【标准原文】；量纲 ㎡/人"@zh .
+
+ur:ERef_N36 a ur:EvaluationReference ;
+    rdfs:label "指标36各类保护对象增加数量四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    rdfs:comment "大王档位：≥5 / 3~4 / 1~2 / 0个或负增长；整数计数 [3,5)=3~4、[1,3)=1~2、<1=0或负"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_36 ;
+    ur:hasRatingBand ur:RB_N36_一般,
+        ur:RB_N36_不足,
+        ur:RB_N36_很好,
+        ur:RB_N36_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 个"@zh .
+
+ur:ERef_N40 a ur:EvaluationReference ;
+    rdfs:label "指标40城中村改造完成率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_40 ;
+    ur:hasRatingBand ur:RB_N40_一般,
+        ur:RB_N40_不足,
+        ur:RB_N40_很好,
+        ur:RB_N40_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_N41 a ur:EvaluationReference ;
+    rdfs:label "指标41城市危旧房改造完成率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_41 ;
+    ur:hasRatingBand ur:RB_N41_一般,
+        ur:RB_N41_不足,
+        ur:RB_N41_很好,
+        ur:RB_N41_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_N43 a ur:EvaluationReference ;
+    rdfs:label "指标43城市排水防涝应急抢险能力四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_43 ;
+    ur:hasRatingBand ur:RB_N43_一般,
+        ur:RB_N43_不足,
+        ur:RB_N43_很好,
+        ur:RB_N43_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 m³/h/km²"@zh .
+
+ur:ERef_N45 a ur:EvaluationReference ;
+    rdfs:label "指标45\"平急两用\"公共基础设施数量四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    rdfs:comment "大王2026-11-30批注确认：指标结果是数量（个），评价时按「个/万人」换算输出评价等级；分母概念=建成区常住人口（主TTL ur:PermanentPopulation），值=640500 在 ABox UD_01.residentPopulation 维护（2025统计公报64.05万，大王12-01统一口径）；yaml 名为数量（个）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_45 ;
+    ur:hasRatingBand ur:RB_N45_一般,
+        ur:RB_N45_不足,
+        ur:RB_N45_很好,
+        ur:RB_N45_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 个/万人"@zh .
+
+ur:ERef_N46 a ur:EvaluationReference ;
+    rdfs:label "指标46城市危旧桥梁数量四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    rdfs:comment "大王2026-11-30批注确认：指标结果是数量（座），评价时按「座/万人」换算输出评价等级；分母概念=建成区常住人口（主TTL ur:PermanentPopulation），值=640500 在 ABox UD_01.residentPopulation 维护（2025统计公报64.05万，大王12-01统一口径）；yaml 名为数量（座）"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_46 ;
+    ur:hasRatingBand ur:RB_N46_一般,
+        ur:RB_N46_不足,
+        ur:RB_N46_很好,
+        ur:RB_N46_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 座/万人"@zh .
+
+ur:ERef_N47 a ur:EvaluationReference ;
+    rdfs:label "指标47老旧市政燃气管网年度改造完成率四档参考【手册原文·评价标准建议2026附件一【标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_评价标准建议2026 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_47 ;
+    ur:hasRatingBand ur:RB_N47_一般,
+        ur:RB_N47_不足,
+        ur:RB_N47_很好,
+        ur:RB_N47_较好 ;
+    ur:sourceScope "手册原文·评价标准建议2026附件一【标准原文】；量纲 %"@zh .
+
+ur:ERef_N50 a ur:EvaluationReference ;
+    rdfs:label "指标50城市生命线安全工程监测覆盖率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_50 ;
+    ur:hasRatingBand ur:RB_N50_一般,
+        ur:RB_N50_不足,
+        ur:RB_N50_很好,
+        ur:RB_N50_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_N54 a ur:EvaluationReference ;
+    rdfs:label "指标54问题整治率四档参考【模拟评价等级·大王2026-11-30定档【非标准原文】】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_大王定档20261130 ;
+    ur:direction "正向"@zh ;
+    ur:forIndicator ur:Indicator_54 ;
+    ur:hasRatingBand ur:RB_N54_一般,
+        ur:RB_N54_不足,
+        ur:RB_N54_很好,
+        ur:RB_N54_较好 ;
+    ur:sourceScope "模拟评价等级·大王2026-11-30定档【非标准原文】；量纲 %"@zh .
+
+ur:ERef_P10 a ur:EvaluationReference ;
+    rdfs:label "指标10未达标配建婴幼儿托育设施的社区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_10 ;
+    ur:hasRatingBand ur:RB_P10_一般,
+        ur:RB_P10_不足,
+        ur:RB_P10_很好,
+        ur:RB_P10_较好 ;
+    ur:referenceValue 23.04 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P11 a ur:EvaluationReference ;
+    rdfs:label "指标11停车泊位存在较大缺口的小区数（个）四档参考【本项目自定·大王11-27授权】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn "本项目自定（2026-11-27大王授权）：25%判据+50%/75%等距延伸"@zh ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_11 ;
+    ur:hasRatingBand ur:RB_P11_一般,
+        ur:RB_P11_不足,
+        ur:RB_P11_很好,
+        ur:RB_P11_较好 ;
+    ur:referenceValue 50.0 ;
+    ur:sourceScope "本项目自定·25%计算判据等距延伸（2026-11-27大王授权，非自评表原值）"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P12 a ur:EvaluationReference ;
+    rdfs:label "指标12新能源汽车充电桩缺口数自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_12 ;
+    ur:hasRatingBand ur:RB_P12_一般,
+        ur:RB_P12_不足,
+        ur:RB_P12_很好,
+        ur:RB_P12_较好 ;
+    ur:referenceValue 9.0 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P13 a ur:EvaluationReference ;
+    rdfs:label "指标13未配建电动自行车充电设施的小区数量四档参考【本项目自定·大王11-27授权】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn "本项目自定（2026-11-27大王授权）：同类设施均值20.27%取整20%，档距18/20/22"@zh ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_13 ;
+    ur:hasRatingBand ur:RB_P13_一般,
+        ur:RB_P13_不足,
+        ur:RB_P13_很好,
+        ur:RB_P13_较好 ;
+    ur:referenceValue 20.0 ;
+    ur:sourceScope "本项目自定·同类设施均值20.27%取整20%＋±10%相对档距（2026-11-27大王授权，非自评表原值）"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P14 a ur:EvaluationReference ;
+    rdfs:label "指标14未达标配建公共活动场地的社区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_14 ;
+    ur:hasRatingBand ur:RB_P14_一般,
+        ur:RB_P14_不足,
+        ur:RB_P14_很好,
+        ur:RB_P14_较好 ;
+    ur:referenceValue 18.34 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P15 a ur:EvaluationReference ;
+    rdfs:label "指标15不达标的步行道长度自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_15 ;
+    ur:hasRatingBand ur:RB_P15_一般,
+        ur:RB_P15_不足,
+        ur:RB_P15_很好,
+        ur:RB_P15_较好 ;
+    ur:referenceValue 3.57 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P16 a ur:EvaluationReference ;
+    rdfs:label "指标16未实施生活垃圾分类的小区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_16 ;
+    ur:hasRatingBand ur:RB_P16_一般,
+        ur:RB_P16_不足,
+        ur:RB_P16_很好,
+        ur:RB_P16_较好 ;
+    ur:referenceValue 13.97 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P17 a ur:EvaluationReference ;
+    rdfs:label "指标17未实施物业管理的小区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_17 ;
+    ur:hasRatingBand ur:RB_P17_一般,
+        ur:RB_P17_不足,
+        ur:RB_P17_很好,
+        ur:RB_P17_较好 ;
+    ur:referenceValue 33.49 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P18 a ur:EvaluationReference ;
+    rdfs:label "指标18需要进行智慧化改造的小区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_18 ;
+    ur:hasRatingBand ur:RB_P18_一般,
+        ur:RB_P18_不足,
+        ur:RB_P18_很好,
+        ur:RB_P18_较好 ;
+    ur:referenceValue 39.93 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P2 a ur:EvaluationReference ;
+    rdfs:label "指标2存在燃气安全隐患的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_2 ;
+    ur:hasRatingBand ur:RB_P2_一般,
+        ur:RB_P2_不足,
+        ur:RB_P2_很好,
+        ur:RB_P2_较好 ;
+    ur:referenceValue 4.08 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P3 a ur:EvaluationReference ;
+    rdfs:label "指标3存在楼道安全隐患的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_3 ;
+    ur:hasRatingBand ur:RB_P3_一般,
+        ur:RB_P3_不足,
+        ur:RB_P3_很好,
+        ur:RB_P3_较好 ;
+    ur:referenceValue 12.85 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P4 a ur:EvaluationReference ;
+    rdfs:label "指标4存在围护安全隐患的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_4 ;
+    ur:hasRatingBand ur:RB_P4_一般,
+        ur:RB_P4_不足,
+        ur:RB_P4_很好,
+        ur:RB_P4_较好 ;
+    ur:referenceValue 5.87 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P5 a ur:EvaluationReference ;
+    rdfs:label "指标5存在管线管道破损的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_5 ;
+    ur:hasRatingBand ur:RB_P5_一般,
+        ur:RB_P5_不足,
+        ur:RB_P5_很好,
+        ur:RB_P5_较好 ;
+    ur:referenceValue 6.52 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P6 a ur:EvaluationReference ;
+    rdfs:label "指标6需要进行适老化改造的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_6 ;
+    ur:hasRatingBand ur:RB_P6_一般,
+        ur:RB_P6_不足,
+        ur:RB_P6_很好,
+        ur:RB_P6_较好 ;
+    ur:referenceValue 11.12 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P7 a ur:EvaluationReference ;
+    rdfs:label "指标7需要进行节能改造的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_7 ;
+    ur:hasRatingBand ur:RB_P7_一般,
+        ur:RB_P7_不足,
+        ur:RB_P7_很好,
+        ur:RB_P7_较好 ;
+    ur:referenceValue 2.31 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P8 a ur:EvaluationReference ;
+    rdfs:label "指标8需要进行数字化改造的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_8 ;
+    ur:hasRatingBand ur:RB_P8_一般,
+        ur:RB_P8_不足,
+        ur:RB_P8_很好,
+        ur:RB_P8_较好 ;
+    ur:referenceValue 13.71 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P9 a ur:EvaluationReference ;
+    rdfs:label "指标9未达标配建养老服务设施的社区数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_9 ;
+    ur:hasRatingBand ur:RB_P9_一般,
+        ur:RB_P9_不足,
+        ur:RB_P9_很好,
+        ur:RB_P9_较好 ;
+    ur:referenceValue 20.27 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:RB_I27_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 50.0 ;
+    ur:bandUpper 60.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I27_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 50.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I27_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 70.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I27_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 60.0 ;
+    ur:bandUpper 70.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I28_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 0.1 ;
+    ur:bandUpper 0.2 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I28_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 0.1 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I28_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 0.3 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I28_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 0.2 ;
+    ur:bandUpper 0.3 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I30_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 6.0 ;
+    ur:bandUpper 7.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I30_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 6.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I30_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 8.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I30_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 7.0 ;
+    ur:bandUpper 8.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I31_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 100.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I31_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 100.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I32_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 100.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I32_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 100.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I33_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 15.0 ;
+    ur:bandUpper 20.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I33_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 20.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I33_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 10.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I33_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 10.0 ;
+    ur:bandUpper 15.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I34_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I34_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I35_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I35_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I37_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 10.0 ;
+    ur:bandUpper 20.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I37_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 10.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I37_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 30.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I37_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 20.0 ;
+    ur:bandUpper 30.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I38_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 5.0 ;
+    ur:bandUpper 10.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I38_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 5.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I38_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 15.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I38_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 10.0 ;
+    ur:bandUpper 15.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I39_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 48.0 ;
+    ur:bandUpper 60.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I39_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 60.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I39_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 36.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I39_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 36.0 ;
+    ur:bandUpper 48.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I42_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I42_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 0.0 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_I44_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 30.0 ;
+    ur:bandUpper 40.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I44_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 30.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I44_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 60.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I44_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 40.0 ;
+    ur:bandUpper 60.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I48_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 45.0 ;
+    ur:bandUpper 60.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I48_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 45.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I48_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 75.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I48_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 60.0 ;
+    ur:bandUpper 75.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I49_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 100.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I49_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 100.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I51_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 50.0 ;
+    ur:bandUpper 70.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I51_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 30.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I51_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 90.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I51_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 70.0 ;
+    ur:bandUpper 90.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I52_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 100.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I52_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 100.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I53_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 500.0 ;
+    ur:bandUpper 1000.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I53_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 500.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_I53_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 2000.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_I53_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 1000.0 ;
+    ur:bandUpper 2000.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N19_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 6e+01 ;
+    ur:bandUpper 7e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N19_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 6e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N19_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 8.5e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N19_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 7e+01 ;
+    ur:bandUpper 8.5e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N22_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 7.5e+01 ;
+    ur:bandUpper 8.5e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N22_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 7.5e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N22_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 9e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N22_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 8.5e+01 ;
+    ur:bandUpper 9e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N23_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 4e+00 ;
+    ur:bandUpper 1.1e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N23_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 1.1e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N23_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 1e+00 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N23_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 1e+00 ;
+    ur:bandUpper 4e+00 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N29_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 1e-01 ;
+    ur:bandUpper 1.5e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N29_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 1e-01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N29_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 2e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N29_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 1.5e-01 ;
+    ur:bandUpper 2e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N36_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 1e+00 ;
+    ur:bandUpper 3e+00 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N36_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 1e+00 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N36_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 5e+00 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N36_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 3e+00 ;
+    ur:bandUpper 5e+00 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N40_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 4e+01 ;
+    ur:bandUpper 6e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N40_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 4e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N40_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 8e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N40_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 6e+01 ;
+    ur:bandUpper 8e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N41_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 6e+01 ;
+    ur:bandUpper 7.5e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N41_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 6e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N41_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 9e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N41_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 7.5e+01 ;
+    ur:bandUpper 9e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N43_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 1e+02 ;
+    ur:bandUpper 1.2e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N43_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 1e+02 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N43_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 1.5e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N43_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 1.2e+02 ;
+    ur:bandUpper 1.5e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N45_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 1e-01 ;
+    ur:bandUpper 3e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N45_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 1e-01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N45_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 5e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N45_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 3e-01 ;
+    ur:bandUpper 5e-01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N46_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 5e-02 ;
+    ur:bandUpper 1e-01 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_N46_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 1e-01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N46_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 0e+00 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_N46_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 0e+00 ;
+    ur:bandUpper 5e-02 ;
+    ur:includeLower false ;
+    ur:includeUpper true .
+
+ur:RB_N47_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 6e+01 ;
+    ur:bandUpper 8e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N47_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 6e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N47_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N47_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 8e+01 ;
+    ur:bandUpper 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N50_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 7e+01 ;
+    ur:bandUpper 8.5e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N50_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 7e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N50_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N50_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 8.5e+01 ;
+    ur:bandUpper 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N54_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 8e+01 ;
+    ur:bandUpper 9e+01 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N54_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandUpper 8e+01 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_N54_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandLower 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_N54_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 9e+01 ;
+    ur:bandUpper 1e+02 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P10_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 23.04 ;
+    ur:bandUpper 25.34 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P10_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 25.34 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P10_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 20.74 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P10_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 20.74 ;
+    ur:bandUpper 23.04 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P11_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 50.0 ;
+    ur:bandUpper 75.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P11_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 75.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P11_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 25.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P11_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 25.0 ;
+    ur:bandUpper 50.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P12_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 9.0 ;
+    ur:bandUpper 10.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P12_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 10.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P12_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 8.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P12_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 8.0 ;
+    ur:bandUpper 9.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P13_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 20.0 ;
+    ur:bandUpper 22.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P13_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 22.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P13_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 18.0 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P13_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 18.0 ;
+    ur:bandUpper 20.0 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P14_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 18.34 ;
+    ur:bandUpper 20.17 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P14_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 20.17 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P14_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 16.5 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P14_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 16.5 ;
+    ur:bandUpper 18.34 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P15_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 3.57 ;
+    ur:bandUpper 3.92 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P15_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 3.92 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P15_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 3.21 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P15_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 3.21 ;
+    ur:bandUpper 3.57 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P16_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 13.97 ;
+    ur:bandUpper 15.36 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P16_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 15.36 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P16_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 12.57 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P16_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 12.57 ;
+    ur:bandUpper 13.97 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P17_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 33.49 ;
+    ur:bandUpper 36.83 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P17_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 36.83 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P17_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 30.14 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P17_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 30.14 ;
+    ur:bandUpper 33.49 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P18_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 39.93 ;
+    ur:bandUpper 43.92 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P18_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 43.92 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P18_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 35.97 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P18_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 35.97 ;
+    ur:bandUpper 39.93 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P1_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 3.59 ;
+    ur:bandUpper 3.94 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P1_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 3.94 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P1_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 3.21 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P1_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 3.21 ;
+    ur:bandUpper 3.59 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P2_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 4.09 ;
+    ur:bandUpper 4.49 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P2_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 4.49 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P2_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 3.66 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P2_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 3.66 ;
+    ur:bandUpper 4.09 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P3_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 11.96 ;
+    ur:bandUpper 14.14 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P3_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 14.14 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P3_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 11.55 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P3_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 11.55 ;
+    ur:bandUpper 11.96 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P4_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 5.88 ;
+    ur:bandUpper 6.46 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P4_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 6.46 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P4_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 5.27 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P4_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 5.27 ;
+    ur:bandUpper 5.88 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P5_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 6.53 ;
+    ur:bandUpper 7.18 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P5_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 7.18 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P5_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 5.85 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P5_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 5.85 ;
+    ur:bandUpper 6.53 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P6_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 11.13 ;
+    ur:bandUpper 12.24 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P6_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 12.24 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P6_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 9.99 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P6_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 9.99 ;
+    ur:bandUpper 11.13 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P7_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 3.32 ;
+    ur:bandUpper 3.65 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P7_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 3.65 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P7_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 2.96 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P7_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 2.96 ;
+    ur:bandUpper 3.32 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P8_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 13.72 ;
+    ur:bandUpper 15.09 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P8_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 15.09 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P8_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 12.32 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P8_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 12.32 ;
+    ur:bandUpper 13.72 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P9_一般 a ur:RatingBand ;
+    ur:bandLabel "一般"@zh ;
+    ur:bandLower 20.27 ;
+    ur:bandUpper 22.3 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P9_不足 a ur:RatingBand ;
+    ur:bandLabel "不足"@zh ;
+    ur:bandLower 22.3 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:RB_P9_很好 a ur:RatingBand ;
+    ur:bandLabel "很好"@zh ;
+    ur:bandUpper 18.23 ;
+    ur:includeLower false ;
+    ur:includeUpper false .
+
+ur:RB_P9_较好 a ur:RatingBand ;
+    ur:bandLabel "较好"@zh ;
+    ur:bandLower 18.23 ;
+    ur:bandUpper 20.27 ;
+    ur:includeLower true ;
+    ur:includeUpper false .
+
+ur:SC_ERef_I1_community a ur:EvaluationReference ;
+    rdfs:label "指标1结构隐患·社区尺度四档参考（档次共用ERef_P1）"@zh ;
+    rdfs:comment "社区尺度：分母百级、分子百级（精确值见本地脱敏对照表，不入库）；占比=该单元隐患数÷同层级住宅总栋数"@zh ;
+    ur:appliesToScale ur:SpatialScale_CommunityScale ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_1 ;
+    ur:reusesBandsOf ur:ERef_P1 ;
+    ur:sourceScope "档次共用·地方自评表口径【待核】"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:SC_ERef_I1_district a ur:EvaluationReference ;
+    rdfs:label "指标1结构隐患·城区尺度四档参考（档次共用ERef_P1）"@zh ;
+    rdfs:comment "城区尺度：分母千级、分子百级（精确值见本地脱敏对照表，不入库）；占比=该单元隐患数÷同层级住宅总栋数"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_1 ;
+    ur:reusesBandsOf ur:ERef_P1 ;
+    ur:sourceScope "档次共用·地方自评表口径【待核】"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:SC_ERef_I1_quarter a ur:EvaluationReference ;
+    rdfs:label "指标1结构隐患·小区尺度四档参考（档次共用ERef_P1）"@zh ;
+    rdfs:comment "小区尺度：分母十级、分子百级（精确值见本地脱敏对照表，不入库）；占比=该单元隐患数÷同层级住宅总栋数"@zh ;
+    ur:appliesToScale ur:SpatialScale_QuarterScale ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_1 ;
+    ur:reusesBandsOf ur:ERef_P1 ;
+    ur:sourceScope "档次共用·地方自评表口径【待核】"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:SC_ERef_I1_street a ur:EvaluationReference ;
+    rdfs:label "指标1结构隐患·街道尺度四档参考（档次共用ERef_P1）"@zh ;
+    rdfs:comment "街道尺度：分母百级、分子百级（精确值见本地脱敏对照表，不入库）；占比=该单元隐患数÷同层级住宅总栋数"@zh ;
+    ur:appliesToScale ur:SpatialScale_NeighborhoodScale ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_1 ;
+    ur:reusesBandsOf ur:ERef_P1 ;
+    ur:sourceScope "档次共用·地方自评表口径【待核】"@zh ;
+    ur:validPeriod "2025"@zh .
+
+ur:ERef_P1 a ur:EvaluationReference ;
+    rdfs:label "指标1存在结构安全隐患的住宅数量自评表四档参考【地方实操·待核】"@zh ;
+    ur:appliesToScale ur:SpatialScale_DistrictScale ;
+    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:direction "逆向"@zh ;
+    ur:forIndicator ur:Indicator_1 ;
+    ur:hasRatingBand ur:RB_P1_一般,
+        ur:RB_P1_不足,
+        ur:RB_P1_很好,
+        ur:RB_P1_较好 ;
+    ur:referenceValue 3.52 ;
+    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:validPeriod "2025"@zh .
+

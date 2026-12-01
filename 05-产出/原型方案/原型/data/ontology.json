@@ -5,14 +5,14 @@
   "source": "城市体检-更新本体.ttl + 类与层级.md + 55项指标.yaml",
   "generator": "03-本体模型/_to_graph_json.py",
   "counts": {
-   "classesDeclared": 148,
+   "classesDeclared": 149,
    "classesUndeclaredParents": 0,
-   "classesTotal": 148,
-   "topClasses": 17,
+   "classesTotal": 149,
+   "topClasses": 18,
    "supportClasses": 40,
    "objectProps": 47,
-   "datatypeProps": 103,
-   "individuals": 159,
+   "datatypeProps": 121,
+   "individuals": 162,
    "indicators": 55
   },
   "warnings": {
@@ -49,7 +49,8 @@
   "Actor": "renew",
   "Fund": "renew",
   "PolicyStandard": "policy",
-  "TimePeriod": "neutral"
+  "TimePeriod": "neutral",
+  "CalculationRule": "metric"
  },
  "backbone": [
   {
@@ -250,6 +251,40 @@
    "role": "sub",
    "top": false,
    "props": []
+  },
+  {
+   "id": "CalculationRule",
+   "cn": "计算规则",
+   "parent": null,
+   "children": [],
+   "declared": true,
+   "en": "Calculation Rule",
+   "desc": "指标的「怎么算」主体：承载 18 个计算规则层属性；主体 URI 沿用 `Indicator_N`（与 `Indicator` 一体两型）",
+   "source": "2026-12-01 大王拍板 B 案（总纲 §9.2）；源 = `城市体检-更新计算规则.ttl`",
+   "status": "建模稿（本轮新增）",
+   "domain": "metric",
+   "role": "top",
+   "top": true,
+   "props": [
+    "applicability",
+    "calcBasisText",
+    "calcForm",
+    "calcParadigm",
+    "calcScope",
+    "calcStatus",
+    "caliberCaveat",
+    "commonFactor",
+    "dataSourceNote",
+    "denominatorExpr",
+    "dimensionUnit",
+    "formulaExpr",
+    "judgeExpr",
+    "judgeThreshold",
+    "numeratorExpr",
+    "requiresGIS",
+    "sourceRef",
+    "timeBasis"
+   ]
   },
   {
    "id": "CentralTransfer",
@@ -2671,6 +2706,17 @@
    ]
   },
   {
+   "id": "applicability",
+   "cn": "适用性限定",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "appliesToScale",
    "cn": "适用空间尺度",
    "type": "object",
@@ -2825,6 +2871,72 @@
    ]
   },
   {
+   "id": "calcBasisText",
+   "cn": "依据／阈值原文",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "calcForm",
+   "cn": "计算形态（R1–R6）",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "calcParadigm",
+   "cn": "判定范式（细类）",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "calcScope",
+   "cn": "统计范围／计算单元",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "calcStatus",
+   "cn": "状态标注",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "caliberCaveat",
+   "cn": "口径冲突／待核（原样保留）",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "carOwnership",
    "cn": "小汽车拥有量",
    "type": "datatype",
@@ -2946,6 +3058,17 @@
    ]
   },
   {
+   "id": "commonFactor",
+   "cn": "共性因子（F1–F9）",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "communityCount",
    "cn": "社区数量",
    "type": "datatype",
@@ -3034,6 +3157,17 @@
    ]
   },
   {
+   "id": "dataSourceNote",
+   "cn": "数据来源说明",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "definition",
    "cn": "口径定义",
    "type": "datatype",
@@ -3053,6 +3187,17 @@
    ],
    "range": [
     "http://www.w3.org/2001/XMLSchema#boolean"
+   ]
+  },
+  {
+   "id": "denominatorExpr",
+   "cn": "分母／基准量",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
    ]
   },
   {
@@ -3083,6 +3228,17 @@
    "type": "datatype",
    "domain": [
     "Union_dilapidatedStatus_dom"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "dimensionUnit",
+   "cn": "计量单位／量纲",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
    ],
    "range": [
     "http://www.w3.org/2001/XMLSchema#string"
@@ -3353,6 +3509,17 @@
    ]
   },
   {
+   "id": "formulaExpr",
+   "cn": "计算式原文",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "fundedBy",
    "cn": "由…出资",
    "type": "object",
@@ -3551,6 +3718,28 @@
    ]
   },
   {
+   "id": "judgeExpr",
+   "cn": "前置判定表达式",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
+   "id": "judgeThreshold",
+   "cn": "前置判定阈值",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "judgementValue",
    "cn": "指标判断值",
    "type": "datatype",
@@ -3689,6 +3878,17 @@
    ],
    "range": [
     "http://www.w3.org/2001/XMLSchema#decimal"
+   ]
+  },
+  {
+   "id": "numeratorExpr",
+   "cn": "分子／被计数项",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
    ]
   },
   {
@@ -3967,6 +4167,17 @@
    ]
   },
   {
+   "id": "requiresGIS",
+   "cn": "是否需 GIS 空间计算",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#boolean"
+   ]
+  },
+  {
    "id": "residentPopulation",
    "cn": "常住人口",
    "type": "datatype",
@@ -4077,6 +4288,17 @@
    ]
   },
   {
+   "id": "sourceRef",
+   "cn": "来源文件与表号",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
+   ]
+  },
+  {
    "id": "sourceScope",
    "cn": "来源口径",
    "type": "datatype",
@@ -4118,6 +4340,17 @@
    ],
    "range": [
     "http://www.w3.org/2001/XMLSchema#decimal"
+   ]
+  },
+  {
+   "id": "timeBasis",
+   "cn": "时间基准",
+   "type": "datatype",
+   "domain": [
+    "CalculationRule"
+   ],
+   "range": [
+    "http://www.w3.org/2001/XMLSchema#string"
    ]
   },
   {
@@ -4486,6 +4719,16 @@
    "cls": "CheckItem"
   },
   {
+   "id": "CI_H7_2",
+   "cn": "未进行节能改造",
+   "cls": "CheckItem"
+  },
+  {
+   "id": "CI_H7_3",
+   "cn": "建筑外墙保温缺失或损坏",
+   "cls": "CheckItem"
+  },
+  {
    "id": "CI_H8_1",
    "cn": "不具备光纤入户条件",
    "cls": "CheckItem"
@@ -4614,6 +4857,11 @@
    "id": "EvaluationMethod_跨域组合",
    "cn": "跨域组合",
    "cls": "EvaluationMethod"
+  },
+  {
+   "id": "EvaluationOutput_不适用",
+   "cn": "不适用",
+   "cls": "EvaluationOutput"
   },
   {
    "id": "EvaluationOutput_二元预警",

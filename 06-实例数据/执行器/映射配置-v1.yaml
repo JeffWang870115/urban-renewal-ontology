@@ -1,0 +1,946 @@
+# 离线执行器 · 映射配置 v1（2026-11-27）
+#
+# 定位：计算规则 TTL 只做语义描述（口径权威）；本文件只做「怎么取数、怎么算」的绑定。
+# 维护方式：手工维护，无独立生成器（2026-11-29 订正：原第4行所写 _gen_映射配置_v1.py 并不存在）。
+#           口径改动须同步改计算规则 TTL（经 03-本体模型/_gen_计算规则.py）与本文件；
+#           执行器每次运行做「配置自检 + 口径原样比对 + 回归基线」三重拦截，漂移即失败不落盘。
+# 配置范围：36 项（2026-11-30 第一步扩展；11 项原样板 + 25 项有评价档位指标），覆盖 R1–R6 六大类。
+#   数据来源：abox = 06-实例数据/abox/城市体检实例.ttl（真实脱敏底表，12 项新增真算：楼栋7+三值判定2+社区汇总3）；
+#           mock = mock输入-v1.json（18 项模拟数据：原5项需 GIS/时序，新增13项 ABox 无底表字段；暂以模拟值计算）。
+#   后续：19 项无评价档位指标留第二步补档位；55 项全量数据源逐批接留第三步。
+#   11-30 大王定：住房1–8 改走子项OR（COUNT_CHECKITEM），子项清单从主TTL checkItemFor 动态派生，
+#                  年度调整调查子项只改词表（_gen_ttl.py CI_GROUPS）+ ABox 列映射，配置与脚本不动。
+# 落档：评价规则统合版.ttl（只承载四档评级；三档配建判定属计算前置，不算评级）。
+#
+# 口径纪律：formula_expr / calc_form / calc_paradigm / source_ref 一律原样抄计算规则 TTL，不在此翻译。
+#           本文件只新增 TTL 里没有的「算子 + 字段绑定 + 聚合路径」。
+# 字段说明：aggregate / has_eval_rule 目前仅作文档标注，执行器不读取；聚合路径实际由 operator 决定。
+# 换城市：只换 ABox + 模拟数据文件 + 回归基线文件，并用 --baseline 指定新基线；本文件与脚本不用改。
+
+version: "1.2"
+date: "2026-11-30"
+regression_baseline: "回归基线-样本市-v1.yaml"
+source_rules: "03-本体模型/城市体检-更新计算规则.ttl"
+source_abox: "06-实例数据/abox/城市体检实例.ttl"
+source_eval: "06-实例数据/评价规则实例/城市体检实例-评价规则-统合版.ttl"
+source_mock: "06-实例数据/执行器/mock输入-v1.json"
+
+items:
+  - seq: 1
+    label: 存在结构安全隐患的住宅数量
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，结构安全状态≠安全)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: 栋
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化/均值化
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    eval_note: "255栋 ÷ 楼栋总数3599 × 100 = 7.09%（承 v1 §2.1 R-P 样例）"
+    note: "11-30 改子项OR：主TTL checkItemFor 派生 4 项（结构裂缝/违规拆承重/砖混砂浆/违规拆窗下墙），楼栋去重命中 255；年度调子项只改词表"
+
+  - seq: 11
+    label: 停车泊位存在较大缺口的小区数（个）
+    calc_form: R4
+    calc_paradigm: B2
+    formula_expr: "三步：①车位缺口数=小区车位总需求数(=小区户数)−小区车位现状数；②缺口比例=缺口数÷需求数×100%；③比例≥25%判为该小区『存在较大缺口』；指标值=满足小区数"
+    operator: RATIO_GE_THRESHOLD
+    source: abox
+    entity: ResidentialQuarter
+    field: housingUnitCount
+    field_2: parkingSupply
+    threshold: 25
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: 个
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化（本项目自定档位·11-27大王授权）
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    eval_note: "11-27大王授权自定四档：277÷404=68.56%落『一般』；档位25/50/75为本项目自定（25%计算判据等距延伸），非自评表原值"
+    note: "11-27大王定稿三步口径：需求数取小区户数housingUnitCount(先小区基本信息，无则取下辖楼栋)、现状数parkingSupply、阈值25%；旧口径parkingDemand仅53/347与户数相等已弃用；57小区户数0排除不计数"
+
+  - seq: 12
+    label: 新能源汽车充电桩缺口数
+    calc_form: R3
+    calc_paradigm: E
+    formula_expr: "Σ max(0, 居民需求 − 供给)，即只累加正缺口（供给富余不回冲）"
+    operator: SUM_DIFF
+    source: abox
+    entity: ResidentialQuarter
+    field: evChargerDemand
+    field_2: evChargerSupply
+    aggregate: SUM_TO_COMMUNITY
+    output_unit: 社区
+    dimension_unit: 个
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化/均值化
+    eval_method: 均值化
+    eval_derive_mode: 均值
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    eval_note: "Σ正缺口7037个 ÷ 小区总数404 = 17.42个/小区（11-27大王二裁定）"
+    note: "404 对；53 社区聚合，只累加正缺口；带符号Σ6868→正缺口Σ7037；社区表Q/W列已按台账另存修正版，全53社区与已算值一致"
+
+  - seq: 13
+    label: 未配建电动自行车充电设施的小区数量
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: "count(小区，电动自行车充电设施未配建)"
+    operator: SUM_COMMUNITY_RESULTS
+    source: abox
+    entity: Community
+    field: indicatorValue
+    result_indicator: 13
+    aggregate: SUM_TO_DISTRICT
+    output_unit: 城区
+    dimension_unit: 个
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    eval_note: "77小区 ÷ 小区总数404 = 19.06%；本项目自定四档18/20/22"
+    note: "社区数据.xlsx X列（2025编号16）53/53社区：28社区为0、25社区有值、Σ=77；非底表缺失"
+
+  - seq: 14
+    label: 未达标配建的公共活动场地的社区数量
+    calc_form: R4
+    calc_paradigm: B
+    formula_expr: "count(社区，公共活动场地配建不达标)"
+    operator: COUNT_JUDGEMENT
+    source: abox
+    entity: IndicatorJudgement
+    field: judgementValue
+    condition: "in [未配建, 配建不达标]"
+    aggregate: SUM_TO_DISTRICT
+    output_unit: 城区
+    dimension_unit: 个
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化/均值化
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 社区总数
+    eval_denominator_expected: 53
+    eval_status: 可落档
+    eval_note: "23社区 ÷ 社区总数53 = 43.40%"
+    note: "Indicator_14 三档判定 53 条（达标30/不达标22/未配建1）→ 未达标 23；与 ABox 城区值 23 吻合"
+
+  - seq: 15
+    label: 不达标的步行道长度
+    calc_form: R4
+    calc_paradigm: E
+    formula_expr: "sum(不达标步行道长度)"
+    operator: SUM_COMMUNITY_RESULTS
+    source: abox
+    entity: Community
+    field: indicatorValue
+    result_indicator: 15
+    aggregate: BY_COMMUNITY
+    output_unit: 社区
+    dimension_unit: 千米
+    has_eval_rule: true
+    eval_caliber: 地方实操·占比化/均值化
+    eval_method: 占比化
+    eval_derive_mode: 社区面积密度
+    eval_denominator: 社区面积
+    eval_denominator_expected: null
+    eval_status: 可落档
+    eval_note: "不达标长度(km) ÷ 社区面积(km²) ×1000 = m/km²；沿用自评表档位3.21/3.57/3.92"
+    note: "404条→53社区；11-27大王核定三处米填千米：200.2→0.2002、120.4→0.1204、100→0.1 km；上游Excel不动"
+
+  - seq: 27
+    label: 绿道服务半径覆盖率
+    calc_form: R1
+    calc_paradigm: C1
+    formula_expr: "绿道1千米覆盖居住用地面积 ÷ 总居住用地面积 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: Greenway
+    field: covered_residential_area
+    field_2: total_residential_area
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: 标准口径·直接比较
+    note: "requiresGIS=true；模拟数据，标签【模拟数据·待真实数据接入】"
+
+  - seq: 30
+    label: 城市道路网密度
+    calc_form: R2
+    calc_paradigm: D
+    formula_expr: "城市道路长度 ÷ 建成区面积"
+    operator: DIVIDE
+    source: mock
+    entity: CityRoad
+    field: road_length_km
+    field_2: built_up_area_km2
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: km/km²
+    has_eval_rule: true
+    eval_caliber: 标准口径·直接比较
+    note: "模拟数据"
+
+  - seq: 37
+    label: 城市高峰期机动车平均速度
+    calc_form: R6
+    calc_paradigm: R6
+    formula_expr: "avg(机动车高峰期行驶速度观测值)"
+    operator: AVG
+    source: mock
+    entity: TrafficObservation
+    field: speed_samples
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: km/h
+    has_eval_rule: true
+    eval_caliber: 标准口径·直接比较
+    note: "11-26 批注裁定：普通平均、无加权分母；R6 标签沿用源文档"
+
+  - seq: 39
+    label: 公租房保障最长轮候时间
+    calc_form: R5
+    calc_paradigm: R5
+    formula_expr: "max(轮候时间)"
+    operator: MAX
+    source: mock
+    entity: PublicRentalWaiting
+    field: waiting_months
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: 月
+    has_eval_rule: true
+    eval_caliber: 标准口径·直接比较
+    note: "模拟数据；超过 36 月判不足（依评价规则档位）"
+
+  - seq: 51
+    label: 建筑施工危险性较大的分部分项工程安全监测覆盖率
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "纳入监测网络的危大工程数 ÷ 全部分部分项工程数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: ConstructionProject
+    field: monitored_count
+    field_2: total_project_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: 标准口径·直接比较
+    note: "11-26 批注裁定：分母取全部分部分项工程数；模拟数据"
+
+  - seq: 2
+    label: "存在燃气安全隐患的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，燃气安全状态=有隐患)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 3 项（立管锈蚀/软管老化/私改私接）；分母栋数3599"
+
+  - seq: 3
+    label: "存在楼道安全隐患的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，楼道安全状态=有隐患)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 8 项（楼道/消防）；分母栋数3599"
+
+  - seq: 4
+    label: "存在围护安全隐患的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，围护安全状态=有隐患)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 5 项（外墙/门窗/屋面/渗漏）；分母栋数3599"
+
+  - seq: 5
+    label: "存在管线管道破损的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，管线管道状态=破损)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 3 项（给水/供暖/电力电信管线）；分母栋数3599"
+
+  - seq: 6
+    label: "需要进行适老化改造的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，适老化改造需求=是)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 4 项（电梯/出入口/扶手/特殊困难老人）；分母栋数3599"
+
+  - seq: 7
+    label: "需要进行节能改造的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，节能改造需求=是)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 3 项（8.1改造价值/8.2未改造/8.3保温缺失，后两项当日补入词表）；子项OR 745→补后实测待核；分母栋数3599"
+
+  - seq: 8
+    label: "需要进行数字化改造的住宅数量"
+    calc_form: R4
+    calc_paradigm: A2
+    formula_expr: "count(住宅，数字化改造需求=是)"
+    operator: COUNT_CHECKITEM
+    source: abox
+    entity: Building
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 楼栋总数
+    eval_denominator_expected: 3599
+    eval_status: 可落档
+    note: "11-30 改子项OR：主TTL派生 4 项（光纤/门禁/烟感/紧急呼叫）；分母栋数3599"
+
+  - seq: 9
+    label: "未达标配建养老服务设施的社区数量"
+    calc_form: R4
+    calc_paradigm: B
+    formula_expr: "count(社区，养老服务设施配建不达标)"
+    operator: COUNT_JUDGEMENT
+    source: abox
+    entity: IndicatorJudgement
+    field: judgementValue
+    condition: "in [未配建, 配建不达标]"
+    result_indicator: 9
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 社区总数
+    eval_denominator_expected: 53
+    eval_status: 可落档
+    note: "三值判定53社区（2025小区口径派生）；只数本指标，不混入其它"
+
+  - seq: 10
+    label: "未达标配建婴幼儿托育设施的社区数量"
+    calc_form: R4
+    calc_paradigm: B
+    formula_expr: "count(社区，托育设施配建不达标)"
+    operator: COUNT_JUDGEMENT
+    source: abox
+    entity: IndicatorJudgement
+    field: judgementValue
+    condition: "in [未配建, 配建不达标]"
+    result_indicator: 10
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 社区总数
+    eval_denominator_expected: 53
+    eval_status: 可落档
+    note: "三值判定53社区（2025小区口径派生）；只数本指标，不混入其它"
+
+  - seq: 16
+    label: "未实施生活垃圾分类的小区数量"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: "count(小区，生活垃圾分类未实施)"
+    operator: SUM_COMMUNITY_RESULTS
+    source: abox
+    entity: Community
+    field: indicatorValue
+    result_indicator: 16
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    note: "社区级指标结果直采汇总到城区；分母小区总数404"
+
+  - seq: 17
+    label: "未实施物业管理的小区数量"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: "count(小区，物业管理未实施)"
+    operator: SUM_COMMUNITY_RESULTS
+    source: abox
+    entity: Community
+    field: indicatorValue
+    result_indicator: 17
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    note: "社区级指标结果直采汇总到城区；分母小区总数404"
+
+  - seq: 18
+    label: "需要进行智慧化改造的小区数量"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: "count(小区，需智慧化改造)"
+    operator: SUM_COMMUNITY_RESULTS
+    source: abox
+    entity: Community
+    field: indicatorValue
+    result_indicator: 18
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "地方实操·占比化"
+    eval_method: 占比化
+    eval_derive_mode: 占比
+    eval_denominator: 小区总数
+    eval_denominator_expected: 404
+    eval_status: 可落档
+    note: "社区级指标结果直采汇总到城区；分母小区总数404"
+
+  - seq: 28
+    label: "新增各类体育场地面积"
+    calc_form: R3
+    calc_paradigm: E
+    formula_expr: "本年度体育场地总面积 − 上一年度体育场地总面积"
+    operator: DIFF
+    source: mock
+    entity: MockSource
+    field: current_area
+    field_2: previous_area
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "【待核·量纲】"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版；量纲【待核】"
+
+  - seq: 31
+    label: "新建建筑中绿色建筑占比"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "Σ新建绿色建筑面积 ÷ Σ新开工建筑面积 × 100%（同一 `Building` 实体按 建设阶段=新开工 + 绿色建筑属性 筛选）"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: green_built_area
+    field_2: new_start_area
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 32
+    label: "历史文化街区、历史建筑挂牌建档率"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已挂牌建档数 ÷ 已认定公布总数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: listed_count
+    field_2: recognized_total
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 33
+    label: "历史建筑空置率"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "闲置≥半年数 ÷ 公布总数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: idle_halfyear_count
+    field_2: published_total
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 34
+    label: "历史文化资源遭受破坏的负面事件数"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: ""
+    operator: VALUE
+    source: mock
+    entity: MockSource
+    field: negative_event_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "起"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 35
+    label: "擅自拆除历史文化街区内建筑物、构筑物的数量"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: ""
+    operator: VALUE
+    source: mock
+    entity: MockSource
+    field: unapproved_demolition_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "栋"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 38
+    label: "轨道站点周边覆盖通勤比例"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "800米覆盖轨道通勤量 ÷ 城市总通勤量 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: covered_commute
+    field_2: total_commute
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 42
+    label: "房屋市政工程生产安全事故死亡率"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: ""
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: accident_deaths
+    field_2: project_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 44
+    label: "应急水源供水保障率"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "建成区应急供水量＋备用水源能力 ÷ 日常总供水能力 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: emergency_supply
+    field_2: normal_supply
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 48
+    label: "城市消防站服务半径覆盖率"
+    calc_form: R1
+    calc_paradigm: C1
+    formula_expr: "覆盖建设用地面积 ÷ 建设用地总面积 × 100%"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: covered_area
+    field_2: total_area
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 49
+    label: "存量应急避难场所改造个数"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: ""
+    operator: VALUE
+    source: mock
+    entity: MockSource
+    field: renovated_shelter_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版；量纲【待核】"
+
+  - seq: 52
+    label: "高层民用建筑智能化火灾监测预警覆盖率"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已配置楼栋数 ÷ 高层民用建筑楼栋总数 × 100%（按 `buildingNature`∈{住宅、公共建筑} + `floorCount`≥阈值【待核】筛选）"
+    operator: RATIO_PERCENT
+    source: mock
+    entity: MockSource
+    field: configured_building_count
+    field_2: highrise_total
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+  - seq: 53
+    label: "城市运行管理服务智慧化水平"
+    calc_form: R2
+    calc_paradigm: D
+    formula_expr: "按期处置事项数 ÷ 平台覆盖面积"
+    operator: DIVIDE
+    source: mock
+    entity: MockSource
+    field: handled_items
+    field_2: platform_area_km2
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "件/km²"
+    has_eval_rule: true
+    eval_caliber: "标准口径"
+    eval_status: 可落档
+    note: "模拟数据【模拟数据·待真实数据接入】；ABox 无对应底表字段，档位来自评价规则统合版"
+
+
+  - seq: 19
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C1
+    formula_expr: "覆盖居住用地面积 ÷ 总居住用地面积 × 100%"
+    operator: BLOCK_COVERAGE
+    source: mock_extra
+    field: BLOCK_COVERAGE
+    aggregate: NONE
+    output_unit: 街区级→城区级
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】街区级→城区级；覆盖率>100%取100%；分母=街道居住用地面积"
+
+  - seq: 22
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C1
+    formula_expr: "覆盖居住用地面积 ÷ 总居住用地面积 × 100%"
+    operator: BLOCK_COVERAGE
+    source: mock_extra
+    field: BLOCK_COVERAGE
+    aggregate: NONE
+    output_unit: 街区级→城区级
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】街区级→城区级；22A分母=街道居住用地面积；>100%取100%；22B覆盖面积模拟"
+
+  - seq: 23
+    label: "None"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: "count(道路，存在乱停乱放)"
+    operator: BLOCK_COUNT
+    source: mock_extra
+    field: BLOCK_COUNT
+    aggregate: NONE
+    output_unit: 街区级→城区级
+    dimension_unit: "条"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】街区级→城区级；Σ各街区问题道路条数"
+
+  - seq: 29
+    label: "None"
+    calc_form: R2
+    calc_paradigm: D
+    formula_expr: "公共文化设施面积 ÷ 常住人口数"
+    operator: LIST_SUM_DIV_POP
+    source: mock_extra
+    field: LIST_SUM_DIV_POP
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "平方米/人"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】Σ文化设施面积÷建成区常住人口(ABox UD_01)"
+
+  - seq: 36
+    label: "None"
+    calc_form: R3
+    calc_paradigm: E
+    formula_expr: "count(保护对象，认定年份=当年) 与上年数之差"
+    operator: DIFF
+    source: mock_extra
+    field: recognized_this_year
+    field_2: recognized_last_year
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】本年认定−上年认定"
+
+  - seq: 40
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已完成改造数 ÷ 需改造总数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock_extra
+    field: renovated_village_count
+    field_2: total_village_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】已完成改造÷需改造总数"
+
+  - seq: 41
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已完成改造套数 ÷ 需改造套数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock_extra
+    field: renovated_units
+    field_2: total_units
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】已完成套数÷需改造套数"
+
+  - seq: 43
+    label: "None"
+    calc_form: R2
+    calc_paradigm: D
+    formula_expr: "应急设施每小时抽排水量 ÷ 建成区面积"
+    operator: DIVIDE
+    source: mock_extra
+    field: drainage_capacity_m3h
+    field_2: built_up_area_km2
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "m³/h/km²"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】抽排水量÷建成区面积；大王12-01认可120km²/14400m³/h"
+
+  - seq: 45
+    label: "None"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: ""
+    operator: LIST_COUNT_DIV_POP
+    source: mock_extra
+    field: LIST_COUNT_DIV_POP
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "个/万人"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】清单设施数÷(人口/万人)；面积仅属性不进档位"
+
+  - seq: 46
+    label: "None"
+    calc_form: R4
+    calc_paradigm: A1
+    formula_expr: ""
+    operator: LIST_COUNT_DIV_POP
+    source: mock_extra
+    field: LIST_COUNT_DIV_POP
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "座/万人"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】危旧桥梁数÷(人口/万人)；逆向指标"
+
+  - seq: 47
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "年度更新改造长度 ÷ 改造计划长度 × 100%"
+    operator: RATIO_PERCENT
+    source: mock_extra
+    field: renovated_length_km
+    field_2: plan_length_km
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】年度改造长度÷计划长度"
+
+  - seq: 50
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已监测风险点数 ÷ 较大及以上风险点总数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock_extra
+    field: monitored_risk_points
+    field_2: total_risk_points
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】已监测风险点÷风险点总数"
+
+  - seq: 54
+    label: "None"
+    calc_form: R1
+    calc_paradigm: C2
+    formula_expr: "已整治数 ÷ 应整治数 × 100%"
+    operator: RATIO_PERCENT
+    source: mock_extra
+    field: rectified_problem_count
+    field_2: total_problem_count
+    aggregate: NONE
+    output_unit: 城区
+    dimension_unit: "%"
+    has_eval_rule: true
+    eval_caliber: "标准口径·直接比较"
+    eval_status: 可落档
+    note: "【模拟数据·待真实数据接入】已整治数÷应整治数"

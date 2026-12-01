@@ -1,0 +1,287 @@
+# 离线执行器 · 回归基线 v1（2026-11-29 抽自 _gen_执行器_v1.py 原第363–420行写死断言）
+#
+# 定位：本文件只存「样本市」实测基线值，不存口径、不存字段绑定。
+# 换城市：复制本文件改名为 回归基线-<城市>-v1.yaml，替换其中的数值与档位边界，
+#         再在 映射配置-v1.yaml 改 regression_baseline，或运行时加 --baseline <文件名>。
+# 纪律：执行器读数后逐条断言；任一不符即失败、不写产物。基线本身不参与计算。
+version: "1.1"
+city: 样本市
+date: 2026-11-30
+note: "原写死断言的等值与脱敏外置；数值来自 2026-11-27 样本市脱敏底表与大王历次裁定。11-30 扩到 36 项：12 项 ABox 真算（楼栋7+三值判定2+社区汇总3）+ 13 项模拟数据；档位断言均来自评价规则统合版。11-30 住房1–8 改走子项OR（COUNT_CHECKITEM），指标7 补 CI_H7_2/CI_H7_3 后子项OR=1012，与原旗标值一致，基线数值不变"
+
+checks:
+  - seq: 27
+    value: 58.5
+  - seq: 37
+    value: 28.5
+  - seq: 39
+    value: 35
+  - seq: 51
+    grade: 较好
+
+  - seq: 1
+    value: 255
+    grade: 不足
+    note_contains: [占比化]
+
+  - seq: 11
+    value: 277
+    grade: 一般
+    derived: 68.56
+    derived_tolerance: 0.01
+    note_contains: ["户数0排除 57", "≥25%"]
+    not_value: [171, 147]
+    grade_boundary:
+      - {value: 24.99, grade: 很好}
+      - {value: 25.0, grade: 较好}
+      - {value: 50.0, grade: 一般}
+      - {value: 75.0, grade: 不足}
+
+  - seq: 13
+    value: 77
+    grade: 较好
+    note_contains: ["53 社区", "0值 28 社区"]
+    grade_boundary:
+      - {value: 17.99, grade: 很好}
+      - {value: 18.0, grade: 较好}
+      - {value: 19.06, grade: 较好}
+      - {value: 22.0, grade: 不足}
+
+  - seq: 15
+    rows: 53
+    sum: 8.7906
+    sum_tolerance: 0.0001
+    grades_allowed: [很好, 较好, 一般, 不足]
+
+  - seq: 12
+    rows: 53
+    sum: 7037
+    derived: 17.418316831683168
+    derived_tolerance: 1.0e-9
+    all_nonnegative: true
+    match_abox_ar: true
+    grade: "不足（按全市派生）"
+    note_contains: [全市派生]
+
+  # === 2026-11-30 新增 12 项 ABox 真算 ===
+  - seq: 2
+    value: 25
+    grade: 很好
+    derived: 0.6946373992775771
+    derived_tolerance: 1.0e-6
+    note_contains: ["子项OR", "CI_H2_1"]
+  - seq: 3
+    value: 2333
+    grade: 不足
+    derived: 64.8235621005835
+    derived_tolerance: 1.0e-6
+  - seq: 4
+    value: 330
+    grade: 不足
+    derived: 9.16921367
+    derived_tolerance: 1.0e-6
+  - seq: 5
+    value: 1349
+    grade: 不足
+    derived: 37.4826335
+    derived_tolerance: 1.0e-6
+  - seq: 6
+    value: 2495
+    grade: 不足
+    derived: 69.3248124
+    derived_tolerance: 1.0e-6
+  - seq: 7
+    value: 1012
+    grade: 不足
+    derived: 28.118922
+    derived_tolerance: 1.0e-6
+  - seq: 8
+    value: 1301
+    grade: 不足
+    derived: 36.14893025840511
+    derived_tolerance: 1.0e-6
+  - seq: 9
+    value: 50
+    grade: 不足
+    derived: 94.3396226
+    derived_tolerance: 1.0e-6
+    note_contains: ["指标9三档判定"]
+  - seq: 10
+    value: 53
+    grade: 不足
+    derived: 100.0
+    derived_tolerance: 1.0e-6
+    note_contains: ["指标10三档判定"]
+  - seq: 16
+    value: 114
+    grade: 不足
+    derived: 28.2178218
+    derived_tolerance: 1.0e-6
+  - seq: 17
+    value: 87
+    grade: 很好
+    derived: 21.5346535
+    derived_tolerance: 1.0e-6
+  - seq: 18
+    value: 60
+    grade: 很好
+    derived: 14.8514851
+    derived_tolerance: 1.0e-6
+
+  # === 2026-11-30 新增 13 项模拟数据（【模拟数据·待真实数据接入】，数值仅为回归保护，不构成实证）===
+  - seq: 28
+    value: 0.25
+    grade: 较好
+    value_tolerance: 1.0e-9
+  - seq: 31
+    value: 92
+    grade: 不足
+  - seq: 32
+    value: 88
+    grade: 不足
+  - seq: 33
+    value: 12
+    grade: 较好
+  - seq: 34
+    value: 1
+    grade: 不足
+  - seq: 35
+    value: 2
+    grade: 不足
+  - seq: 38
+    value: 12
+    grade: 较好
+  - seq: 42
+    value: 1
+    grade: 不足
+  - seq: 44
+    value: 65
+    grade: 很好
+  - seq: 48
+    value: 50
+    grade: 一般
+  - seq: 49
+    value: 85
+    grade: 不足
+  - seq: 52
+    value: 93
+    grade: 不足
+  - seq: 53
+    value: 1200
+    grade: 较好
+
+  - seq: 19
+    rows: 6
+    note_contains: ['街区级清单']
+    # 城区级值（Σ分子÷Σ分母 或 Σ计数）
+    value: 55.2782
+    grade: 不足
+    # 12-01 大王拍板：街区面积按 ABox 纠正（B=7.19 / C=8.41 / E=10.95），手填对调值不得复活
+    unit_values:
+      - unit: NB_A
+        value: 0
+      - unit: NB_B
+        value: 100
+      - unit: NB_C
+        value: 67.6066
+      - unit: NB_D
+        value: 38.7327
+      - unit: NB_E
+        value: 53.229
+      - unit: URBAN
+        value: 55.2782
+  - seq: 22
+    rows: 6
+    note_contains: ['街区级清单']
+    # 城区级值（Σ分子÷Σ分母 或 Σ计数）
+    value: 34.9246
+    grade: 不足
+    # 12-01 封顶负向对照：22A raw=135.2041% 必须封顶为 100%（否则此断言拦截）
+    # 12-01 大王拍板：街区面积按 ABox 纠正（B=7.19 / C=8.41 / E=10.95），手填对调值不得复活
+    unit_values:
+      - unit: NB_A
+        value: 100
+      - unit: NB_B
+        value: 9.1881
+      - unit: NB_E
+        value: 0
+      - unit: URBAN
+        value: 34.9246
+  - seq: 23
+    rows: 6
+    note_contains: ['街区级清单']
+    # 城区级值（Σ分子÷Σ分母 或 Σ计数）
+    value: 4
+    grade: 一般
+  - seq: 29
+    value: 0.1010320062
+    grade: 一般
+    rows: 1
+    note_contains: ['清单 6 设施 Σ面积=64711㎡ ÷ 人口640500 = 0.10103㎡']
+  - seq: 36
+    value: 7
+    grade: 很好
+    rows: 1
+    note_contains: ['recognized_this_year=96.0 − recognized_l']
+  - seq: 40
+    value: 72
+    grade: 较好
+    rows: 1
+    note_contains: ['renovated_village_count=18 ÷ total_villa']
+  - seq: 41
+    value: 58.33333333
+    grade: 不足
+    rows: 1
+    note_contains: ['renovated_units=455 ÷ total_units=780']
+  - seq: 43
+    value: 120
+    grade: 较好
+    rows: 1
+    note_contains: ['drainage_capacity_m3h=14400 ÷ built_up_a']
+  - seq: 45
+    value: 0.04683840749
+    grade: 不足
+    rows: 1
+    note_contains: ['清单 3 实体（危旧桥梁计数） ÷ (人口64.05/万人) = 0.04684']
+  - seq: 46
+    value: 0.031225605
+    grade: 较好
+    rows: 1
+    note_contains: ['清单 2 实体（危旧桥梁计数） ÷ (人口64.05/万人) = 0.03123']
+  - seq: 47
+    value: 28.125
+    grade: 不足
+    rows: 1
+    note_contains: ['renovated_length_km=90 ÷ plan_length_km=']
+  - seq: 50
+    value: 80
+    grade: 一般
+    rows: 1
+    note_contains: ['monitored_risk_points=28 ÷ total_risk_po']
+  - seq: 54
+    value: 92.30769231
+    grade: 较好
+    rows: 1
+    note_contains: ['rectified_problem_count=24 ÷ total_probl']
+  # 12-01 覆盖率封顶负向对照：22 的 100.0%（封顶后）落『很好』，135.2% 已按大王批复封顶
+  - seq: 22
+    grade_boundary:
+      - value: 100.0
+        grade: 很好
+
+negative_tests:
+  - indicator: 999
+    value: 50.0
+    grade: 无规则
+  - indicator: 1
+    value: 255.0
+    grade: 不足
+  # 真算项三值判定不混入其它指标（9=50 / 10=53 / 14=23）
+  - indicator: 9
+    value: 50.0
+    grade: 不足
+  # 2 档指标边界：2026-11-30 已按逆向指标「上闭下开」修复（很好 (None,0] / 不足 (0,None)），
+  # 0 唯一落「很好」、>0 落「不足」；33/34/35/39/42 五处同类 bug 一并修，全源双命中=0
+  - indicator: 34
+    value: 1.0
+    grade: 不足

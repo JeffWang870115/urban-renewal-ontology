@@ -100,9 +100,13 @@ def add(s, p, o):
 
 
 # ---------------- 1) 目录结构 → 空间单元 ----------------
-nb_files = sorted(glob.glob(str(SRC / "街道维度调查统计表(1)" / "**" / "*.xlsx"), recursive=True))
-cm_files = sorted(glob.glob(str(SRC / "社区维度调查统计表(1)" / "**" / "*.xlsx"), recursive=True))
-rq_files = sorted(glob.glob(str(SRC / "住房维度调查统计表(1)" / "**" / "*.xlsx"), recursive=True))
+# Excel 打开时生成的 ~$ 临时锁文件不是数据表，须排除（2026-12-01：曾因大王开着街道表导致 PermissionError）
+def _xlsx(p):
+    return sorted(x for x in glob.glob(p, recursive=True) if not Path(x).name.startswith("~$"))
+
+nb_files = _xlsx(str(SRC / "街道维度调查统计表(1)" / "**" / "*.xlsx"))
+cm_files = _xlsx(str(SRC / "社区维度调查统计表(1)" / "**" / "*.xlsx"))
+rq_files = _xlsx(str(SRC / "住房维度调查统计表(1)" / "**" / "*.xlsx"))
 
 
 def relparts(p, base):
@@ -150,6 +154,10 @@ UD = "UD_01"
 G.add((UR[UD], RDF.type, UR.UrbanDistrict))
 G.add((UR[UD], RDFS.label, Literal("城区UD01", lang="zh")))
 G.add((UR[UD], UR.code, Literal("UD01")))
+# 分母口径（2026-12-01 大王定）：概念「建成区常住人口」= 主TTL ur:PermanentPopulation；
+# 具体值在 ABox 城区实例维护。数值 640500 取自 2025 年统计公报全市常住人口 64.05 万
+# （公开统计参数，可入库；大王统一口径按此值作建成区常住人口基数，原城镇口径 49.41 万不作）。
+G.add((UR[UD], UR.residentPopulation, Literal(640500)))
 
 # ---------------- 2) 街区 / 社区 属性 ----------------
 for (street, cm), code in CM.items():
@@ -272,7 +280,7 @@ from _shared_楼栋台账 import read_scopes as _read_scopes  # noqa: E402
 _stats, _rows, _hz = _read_scopes()
 assert len(_rows) == 3599, f"权威楼栋数应3599，实得{len(_rows)}"
 
-# 新表列号 -> 本体核查项（指标号→CI，非成套5.x与节能8.2/8.3无对应CI，不映射）
+# 新表列号 -> 本体核查项（指标号→CI；非成套5.x 无对应CI不映射；节能8.2/8.3 于 2026-11-30 补入）
 _CI_MAP = {
  '1.1':'CI_H1_1','1.2':'CI_H1_2','1.3':'CI_H1_3','1.4':'CI_H1_4',
  '2.1':'CI_H2_1','2.2':'CI_H2_2','2.3':'CI_H2_3',
@@ -281,7 +289,7 @@ _CI_MAP = {
  '4.1':'CI_H4_1','4.2':'CI_H4_2','4.3':'CI_H4_3','4.4':'CI_H4_4','4.5':'CI_H4_5',
  '6.1':'CI_H5_1','6.2':'CI_H5_2','6.3':'CI_H5_3',
  '7.1':'CI_H6_1','7.2':'CI_H6_2','7.3':'CI_H6_3','7.4':'CI_H6_4',
- '8.1':'CI_H7_1',
+ '8.1':'CI_H7_1','8.2':'CI_H7_2','8.3':'CI_H7_3',
  '9.1':'CI_H8_1','9.2':'CI_H8_2','9.3':'CI_H8_3','9.4':'CI_H8_4',
 }
 # 打开新表只读核查项列（按行2指标号定位，不硬编码列号）
@@ -294,7 +302,7 @@ for _c in range(15, _ws.max_column + 1):
     _no = str(_ws.cell(2, _c).value or '').strip()
     if _no in _CI_MAP:
         _ci_cols[_no] = _c
-assert len(_ci_cols) == 32, f"核查项列应32，实得{len(_ci_cols)}"
+assert len(_ci_cols) == 34, f"核查项列应34（节能8.2/8.3 于 11-30 补入），实得{len(_ci_cols)}"
 # 楼栋属性列（新表）：单元数8 / 层数9 / 建造时间10 / 住宅套数12 / 常住人口13 / 老年人口14
 def _cellv(_r, _c):
     return _ws.cell(_r, _c).value
@@ -444,22 +452,30 @@ G.add((ar, UR.year, Literal(TS, datatype=XSD.GYear)))
 print(f"指标14 判断：未配建 {judg['未配建']} / 配建不达标 {judg['配建不达标']} / 达标 {judg['达标']} → 城区结果 {bad}")
 
 # ---------------- 5.2 指标 15：不达标的步行道长度（E 类，小区 Σ → 社区） ----------------
+# 2026-11-27 大王核定：样本市三处离群值（>100）是把「米」填进了「千米」列，
+# 按 ÷1000 折算后再算；只改派生实例，不改上游 Excel / 调查表原件。
+WALKWAY_M_AS_KM_THRESHOLD = 100.0
 _e15 = 0
+_walkway_fixed = []
 for (street, cm), code in CM.items():
     quarters = [RQ[k] for k in RQ if k[0] == street and k[1] == cm]
     vals = [float(v) for v in (G.value(UR[q], UR.nonCompliantWalkwayLength) for q in quarters) if v is not None]
     if not vals:
         continue                       # 无实测值不写 0，避免把「缺测」当「达标」
+    raw = round(sum(vals), 2)
+    corrected = round(raw / 1000.0, 5) if raw >= WALKWAY_M_AS_KM_THRESHOLD else raw
+    if corrected != raw:
+        _walkway_fixed.append((code, raw, corrected))
     ar = UR["AR_%s_I15" % code]
     G.add((ar, RDF.type, UR.AssessmentResult))
     G.add((ar, UR.ofIndicator, UR["Indicator_15"]))
     G.add((ar, UR.assesses, UR[code]))
-    G.add((ar, UR.indicatorValue, Literal(round(sum(vals), 2))))
-    # 单位按《55项指标.yaml》指标 15 = 千米；住房表源列未标单位，与社区表填报值的比值见对账清单
+    G.add((ar, UR.indicatorValue, Literal(corrected)))
+    # 单位按《55项指标.yaml》指标 15 = 千米；三处米制误填已按 11-27 大王口径折算
     G.add((ar, UR.unit, Literal("千米", lang="zh")))
     G.add((ar, UR.year, Literal(TS, datatype=XSD.GYear)))
     _e15 += 1
-print(f"指标 15（Σ 步行道长度）：{_e15} 个社区有结果")
+print(f"指标 15（Σ 步行道长度）：{_e15} 个社区有结果；米→千米折算 {len(_walkway_fixed)} 处：{_walkway_fixed}")
 
 # ---------------- 5.3 街区 8 项（2026 编号 19–26），源：街区数据.xlsx（2025 编码 22–29） ----------------
 def lead_num(x):
@@ -575,7 +591,10 @@ CM_COLS = {
 }
 FACILITY = {9: ("ElderlyCareFacility", "ECF"), 10: ("InfantCareFacility", "ICF")}
 
-p_cm = find_src("社区数据.xlsx")
+# 11-27 大王二裁定：指标12 只累加正缺口、以小区台账为准改社区表。
+# 修正版仅 Q(17)/W(23) 两列与原件不同（已逐格核对 66 格全在 Q/W），其余列原样；
+# 优先读修正版以使 ABox 社区结果与执行器台账重算闭环；无修正版时回退原件。
+p_cm = find_src("社区数据-修正版-20261127.xlsx") or find_src("社区数据.xlsx")
 cm_vals = {}
 if p_cm:
     ws3 = wb_of(p_cm).worksheets[0]

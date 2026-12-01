@@ -13,7 +13,7 @@ ur:DR_sample_I10 a ur:DerivedRatio ;
 
 ur:DR_sample_I11 a ur:DerivedRatio ;
     ur:derivedFrom ur:AR_sample_I11 ;
-    ur:ratioOf "每小区停车泊位缺口数"@zh .
+    ur:ratioOf "较大缺口小区占比% = 缺口小区数÷全市总小区数×100%"@zh .
 
 ur:DR_sample_I12 a ur:DerivedRatio ;
     ur:derivedFrom ur:AR_sample_I12 ;
@@ -98,9 +98,9 @@ ur:ER_P10 a ur:EvaluationRule ;
     ur:usesReference ur:ERef_P10 .
 
 ur:ER_P11 a ur:EvaluationRule ;
-    rdfs:label "指标11停车泊位缺口数均值化评价规则【地方实操】"@zh ;
+    rdfs:label "指标11停车泊位存在较大缺口的小区数（个）占比化评价规则【本项目自定·11-27大王授权】"@zh ;
     ur:evaluates ur:Indicator_11 ;
-    ur:evaluationMethod ur:EvaluationMethod_均值化 ;
+    ur:evaluationMethod ur:EvaluationMethod_占比化 ;
     ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
     ur:usesReference ur:ERef_P11 .
 
@@ -112,7 +112,7 @@ ur:ER_P12 a ur:EvaluationRule ;
     ur:usesReference ur:ERef_P12 .
 
 ur:ER_P13 a ur:EvaluationRule ;
-    rdfs:label "指标13未配建电动自行车充电设施的小区数量占比化评价规则【地方实操】"@zh ;
+    rdfs:label "指标13未配建电动自行车充电设施的小区数量占比化评价规则【本项目自定·11-27大王授权】"@zh ;
     ur:evaluates ur:Indicator_13 ;
     ur:evaluationMethod ur:EvaluationMethod_占比化 ;
     ur:evaluationOutput ur:EvaluationOutput_四级等级 ;
@@ -222,7 +222,7 @@ ur:AR_sample_I10 a ur:AssessmentResult ;
     ur:year "2025"^^xsd:gYear .
 
 ur:AR_sample_I11 a ur:AssessmentResult ;
-    rdfs:comment "指标值量级：万级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
+    rdfs:comment "指标值量级：百级；精确值见本地脱敏对照表（不入库）【地方实操】"@zh ;
     ur:assesses ur:UD_01 ;
     ur:ofIndicator ur:Indicator_11 ;
     ur:year "2025"^^xsd:gYear .
@@ -346,17 +346,17 @@ ur:ERef_P10 a ur:EvaluationReference ;
     ur:validPeriod "2025"@zh .
 
 ur:ERef_P11 a ur:EvaluationReference ;
-    rdfs:label "指标11停车泊位缺口数自评表四档参考【地方实操·待核】"@zh ;
+    rdfs:label "指标11停车泊位存在较大缺口的小区数（个）四档参考【本项目自定·大王11-27授权】"@zh ;
     ur:appliesToScale ur:SpatialScale_DistrictScale ;
-    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:basedOn "本项目自定（2026-11-27大王授权）：25%判据+50%/75%等距延伸"@zh ;
     ur:direction "逆向"@zh ;
     ur:forIndicator ur:Indicator_11 ;
     ur:hasRatingBand ur:RB_P11_一般,
         ur:RB_P11_不足,
         ur:RB_P11_很好,
         ur:RB_P11_较好 ;
-    ur:referenceValue 86.0 ;
-    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:referenceValue 50.0 ;
+    ur:sourceScope "本项目自定·25%计算判据等距延伸（2026-11-27大王授权，非自评表原值）"@zh ;
     ur:validPeriod "2025"@zh .
 
 ur:ERef_P12 a ur:EvaluationReference ;
@@ -374,16 +374,17 @@ ur:ERef_P12 a ur:EvaluationReference ;
     ur:validPeriod "2025"@zh .
 
 ur:ERef_P13 a ur:EvaluationReference ;
-    rdfs:label "指标13未配建电动自行车充电设施的小区数量自评表四档参考【地方实操·待核】"@zh ;
+    rdfs:label "指标13未配建电动自行车充电设施的小区数量四档参考【本项目自定·大王11-27授权】"@zh ;
     ur:appliesToScale ur:SpatialScale_DistrictScale ;
-    ur:basedOn ur:Policy_样本市自评表2025 ;
+    ur:basedOn "本项目自定（2026-11-27大王授权）：同类设施均值20.27%取整20%，档距18/20/22"@zh ;
     ur:direction "逆向"@zh ;
     ur:forIndicator ur:Indicator_13 ;
     ur:hasRatingBand ur:RB_P13_一般,
         ur:RB_P13_不足,
         ur:RB_P13_很好,
         ur:RB_P13_较好 ;
-    ur:sourceScope "样本市自评表2025口径"@zh ;
+    ur:referenceValue 20.0 ;
+    ur:sourceScope "本项目自定·同类设施均值20.27%取整20%＋±10%相对档距（2026-11-27大王授权，非自评表原值）"@zh ;
     ur:validPeriod "2025"@zh .
 
 ur:ERef_P14 a ur:EvaluationReference ;
@@ -596,27 +597,27 @@ ur:RB_P10_较好 a ur:RatingBand ;
 
 ur:RB_P11_一般 a ur:RatingBand ;
     ur:bandLabel "一般"@zh ;
-    ur:bandLower 86.2 ;
-    ur:bandUpper 96.5 ;
+    ur:bandLower 50.0 ;
+    ur:bandUpper 75.0 ;
     ur:includeLower true ;
     ur:includeUpper false .
 
 ur:RB_P11_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
-    ur:bandLower 96.5 ;
+    ur:bandLower 75.0 ;
     ur:includeLower true ;
     ur:includeUpper false .
 
 ur:RB_P11_很好 a ur:RatingBand ;
     ur:bandLabel "很好"@zh ;
-    ur:bandUpper 77.3 ;
+    ur:bandUpper 25.0 ;
     ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_P11_较好 a ur:RatingBand ;
     ur:bandLabel "较好"@zh ;
-    ur:bandLower 77.3 ;
-    ur:bandUpper 86.2 ;
+    ur:bandLower 25.0 ;
+    ur:bandUpper 50.0 ;
     ur:includeLower true ;
     ur:includeUpper false .
 
@@ -648,22 +649,28 @@ ur:RB_P12_较好 a ur:RatingBand ;
 
 ur:RB_P13_一般 a ur:RatingBand ;
     ur:bandLabel "一般"@zh ;
-    ur:includeLower false ;
+    ur:bandLower 20.0 ;
+    ur:bandUpper 22.0 ;
+    ur:includeLower true ;
     ur:includeUpper false .
 
 ur:RB_P13_不足 a ur:RatingBand ;
     ur:bandLabel "不足"@zh ;
-    ur:includeLower false ;
+    ur:bandLower 22.0 ;
+    ur:includeLower true ;
     ur:includeUpper false .
 
 ur:RB_P13_很好 a ur:RatingBand ;
     ur:bandLabel "很好"@zh ;
+    ur:bandUpper 18.0 ;
     ur:includeLower false ;
     ur:includeUpper false .
 
 ur:RB_P13_较好 a ur:RatingBand ;
     ur:bandLabel "较好"@zh ;
-    ur:includeLower false ;
+    ur:bandLower 18.0 ;
+    ur:bandUpper 20.0 ;
+    ur:includeLower true ;
     ur:includeUpper false .
 
 ur:RB_P14_一般 a ur:RatingBand ;

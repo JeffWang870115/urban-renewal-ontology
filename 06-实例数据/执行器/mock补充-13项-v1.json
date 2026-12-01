@@ -1,0 +1,383 @@
+{
+  "说明": "13项待补模拟数据（大王2026-12-01批注转录），全部【模拟数据·待真实数据接入】；实体名按脱敏规则替换，值原样保留",
+  "date": "2026-12-01",
+  "enum_vocab": {
+    "file": "枚举词表-v1.yaml",
+    "version": "v1",
+    "effective_from": "2026-12-01"
+  },
+  "population": {
+    "value": 640500,
+    "concept": "主TTL ur:PermanentPopulation（建成区常住人口）",
+    "abox_ref": "UD_01.residentPopulation",
+    "source": "2025统计公报64.05万；大王12-01统一口径"
+  },
+  "cover_per_m2": 3.76e-05,
+  "agg_values": {
+    "36": {
+      "recognized_this_year": 96,
+      "recognized_last_year": 89
+    },
+    "40": {
+      "renovated_village_count": 18,
+      "total_village_count": 25
+    },
+    "41": {
+      "renovated_units": 455,
+      "total_units": 780
+    },
+    "43": {
+      "drainage_capacity_m3h": 14400,
+      "built_up_area_km2": 120
+    },
+    "47": {
+      "renovated_length_km": 90,
+      "plan_length_km": 320
+    },
+    "50": {
+      "monitored_risk_points": 28,
+      "total_risk_points": 35
+    },
+    "54": {
+      "rectified_problem_count": 24,
+      "total_problem_count": 26
+    }
+  },
+  "urban_lists": {
+    "29": {
+      "facilities": [
+        {
+          "name": "H市图书馆",
+          "area_m2": 10500
+        },
+        {
+          "name": "H市文化馆",
+          "area_m2": 11000
+        },
+        {
+          "name": "H市美术馆",
+          "area_m2": 1933
+        },
+        {
+          "name": "H市Y区奥体中心",
+          "area_m2": 14000
+        },
+        {
+          "name": "H市博物馆一期",
+          "area_m2": 7278
+        },
+        {
+          "name": "H市博物馆二期",
+          "area_m2": 20000
+        }
+      ],
+      "divisor_mode": "population"
+    },
+    "45": {
+      "facilities": [
+        {
+          "name": "H市Y区奥体中心",
+          "area_m2": 14000
+        },
+        {
+          "name": "H市文化馆新馆",
+          "area_m2": 11000
+        },
+        {
+          "name": "H市图书馆",
+          "area_m2": 10500
+        }
+      ],
+      "divisor_mode": "per_10k_population"
+    },
+    "46": {
+      "bridges": [
+        {
+          "name": "W化路大桥",
+          "grade": "D"
+        },
+        {
+          "name": "H特大立交桥",
+          "grade": "E"
+        }
+      ],
+      "divisor_mode": "per_10k_population"
+    }
+  },
+  "block_lists": [
+    {
+      "seq": 19,
+      "unit": "NB_A",
+      "raw_cover_km2": 0,
+      "den_km2": 4.311999999999999,
+      "coverage_pct_raw": 0.0,
+      "coverage_pct": 0.0,
+      "capped": false,
+      "entities": []
+    },
+    {
+      "seq": 19,
+      "unit": "NB_B",
+      "raw_cover_km2": 6.31,
+      "den_km2": 5.033,
+      "coverage_pct_raw": 125.3725,
+      "coverage_pct": 100.0,
+      "capped": true,
+      "entities": [
+        {
+          "name": "D四中学",
+          "building_area_m2": 65000,
+          "cover_km2": 2.21
+        },
+        {
+          "name": "D五中学",
+          "building_area_m2": 48700,
+          "cover_km2": 1.78
+        },
+        {
+          "name": "D十一中学",
+          "building_area_m2": 76500,
+          "cover_km2": 2.32
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "unit": "NB_C",
+      "raw_cover_km2": 3.98,
+      "den_km2": 5.887,
+      "coverage_pct_raw": 67.6066,
+      "coverage_pct": 67.6066,
+      "capped": false,
+      "entities": [
+        {
+          "name": "D八中学",
+          "building_area_m2": 36800,
+          "cover_km2": 1.65
+        },
+        {
+          "name": "D十三中学",
+          "building_area_m2": 47700,
+          "cover_km2": 2.33
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "unit": "NB_D",
+      "raw_cover_km2": 4.01,
+      "den_km2": 10.352999999999998,
+      "coverage_pct_raw": 38.7327,
+      "coverage_pct": 38.7327,
+      "capped": false,
+      "entities": [
+        {
+          "name": "外国语学校",
+          "building_area_m2": 42150,
+          "cover_km2": 2.23
+        },
+        {
+          "name": "D十四中学",
+          "building_area_m2": 30340,
+          "cover_km2": 1.78
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "unit": "NB_E",
+      "raw_cover_km2": 4.08,
+      "den_km2": 7.664999999999999,
+      "coverage_pct_raw": 53.229,
+      "coverage_pct": 53.229,
+      "capped": false,
+      "entities": [
+        {
+          "name": "D六中学",
+          "building_area_m2": 35340,
+          "cover_km2": 1.96
+        },
+        {
+          "name": "D九中学",
+          "building_area_m2": 53220,
+          "cover_km2": 2.12
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "unit": "URBAN",
+      "raw_cover_km2": 18.38,
+      "den_km2": 33.25,
+      "coverage_pct_raw": 55.2782,
+      "coverage_pct": 55.2782,
+      "capped": false,
+      "entities": [],
+      "note": "城区级=Σ各街区分子÷Σ各街区分母（非百分比平均）"
+    },
+    {
+      "seq": 22,
+      "unit": "NB_A",
+      "raw_cover_km2": 5.83,
+      "den_km2": 4.311999999999999,
+      "coverage_pct_raw": 135.2041,
+      "coverage_pct": 100.0,
+      "capped": true,
+      "entities": [
+        {
+          "name": "Y园",
+          "area_m2": 2000,
+          "facility_type": "绿化活动场地",
+          "problem": null,
+          "cover_km2": 0.38,
+          "cover_simulated": false
+        },
+        {
+          "name": "食品安全主题公园",
+          "area_m2": 14955,
+          "facility_type": "绿化活动场地",
+          "problem": null,
+          "cover_km2": 1.56,
+          "cover_simulated": false
+        },
+        {
+          "name": "千柳园",
+          "area_m2": 138112,
+          "facility_type": "公园绿地",
+          "problem": null,
+          "cover_km2": 3.89,
+          "cover_simulated": false
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "unit": "NB_B",
+      "raw_cover_km2": 0.4624,
+      "den_km2": 5.033,
+      "coverage_pct_raw": 9.1881,
+      "coverage_pct": 9.1881,
+      "capped": false,
+      "entities": [
+        {
+          "name": "全民健身公园",
+          "area_m2": 10000,
+          "facility_type": "公园绿地",
+          "problem": null,
+          "cover_km2": 0.375967,
+          "cover_simulated": true
+        },
+        {
+          "name": "R民路口袋公园",
+          "area_m2": 2300,
+          "facility_type": "绿化活动场地",
+          "problem": null,
+          "cover_km2": 0.086472,
+          "cover_simulated": true
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "unit": "NB_C",
+      "raw_cover_km2": 1.2,
+      "den_km2": 5.887,
+      "coverage_pct_raw": 20.3839,
+      "coverage_pct": 20.3839,
+      "capped": false,
+      "entities": [
+        {
+          "name": "口袋公园",
+          "area_m2": 4474,
+          "facility_type": "绿化活动场地",
+          "problem": null,
+          "cover_km2": 1.2,
+          "cover_simulated": false
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "unit": "NB_D",
+      "raw_cover_km2": 4.12,
+      "den_km2": 10.352999999999998,
+      "coverage_pct_raw": 39.7952,
+      "coverage_pct": 39.7952,
+      "capped": false,
+      "entities": [
+        {
+          "name": "石油基地公园",
+          "area_m2": 120000,
+          "facility_type": "公园绿地",
+          "problem": null,
+          "cover_km2": 4.12,
+          "cover_simulated": false
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "unit": "NB_E",
+      "raw_cover_km2": 0,
+      "den_km2": 7.664999999999999,
+      "coverage_pct_raw": 0.0,
+      "coverage_pct": 0.0,
+      "capped": false,
+      "entities": []
+    },
+    {
+      "seq": 22,
+      "unit": "URBAN",
+      "raw_cover_km2": 11.6124,
+      "den_km2": 33.25,
+      "coverage_pct_raw": 34.9246,
+      "coverage_pct": 34.9246,
+      "capped": false,
+      "entities": [],
+      "note": "城区级=Σ各街区分子÷Σ各街区分母；覆盖率>100%取100%"
+    },
+    {
+      "seq": 23,
+      "unit": "NB_A",
+      "count": 2,
+      "roads": [
+        "J国北路",
+        "A国北路"
+      ]
+    },
+    {
+      "seq": 23,
+      "unit": "NB_B",
+      "count": 0,
+      "roads": []
+    },
+    {
+      "seq": 23,
+      "unit": "NB_C",
+      "count": 2,
+      "roads": [
+        "B京路",
+        "Q进东路"
+      ]
+    },
+    {
+      "seq": 23,
+      "unit": "NB_D",
+      "count": 0,
+      "roads": []
+    },
+    {
+      "seq": 23,
+      "unit": "NB_E",
+      "count": 0,
+      "roads": []
+    },
+    {
+      "seq": 23,
+      "unit": "URBAN",
+      "count": 4,
+      "roads": [],
+      "note": "城区级=Σ各街区问题道路条数"
+    }
+  ]
+}

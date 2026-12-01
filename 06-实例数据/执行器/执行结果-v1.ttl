@@ -1,0 +1,1711 @@
+@prefix ur: <https://ontology.cset-digital.cn/urban-renewal#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 执行结果 v1 · 49 项 · 真实脱敏底表 + 【模拟数据·待真实数据接入】
+# 由 _gen_执行器_v1.py 生成；评级来自评价规则统合版；不修改任何上游文件
+# 住房1–8：子项OR，子项清单由主TTL checkItemFor 动态派生（年度调子项只改词表）
+# 生成时间：2026-12-01T21:30:56+08:00
+# md5:config = ecf3aeff2ca41dca524d0b4928f60697
+# md5:abox = 639e09ffab1513b42bbdfafa88bb7988
+# md5:eval_rules = ec2bc65d195aac5942aac577b7fc44dd
+# md5:calc_rules = 4578ac63c86b7ee029e0778548cf3a03
+# md5:baseline = 88986af0a34274b719905cc120b69c0e
+# md5:mock = 280d5d02dd3987b8c3f2a96de569d567
+# md5:onto = e9cc33a37e113f86f7239197ff8d493b
+# md5:mock_extra = 3cf9e927d37e58c2469c87dfe3ebb214
+# md5:enum_vocab = f039d86cf0461d9042fd090288cfbd22
+
+ur:RunMeta a ur:ExecutionRun ;
+    ur:generatedAt "2026-12-01T21:30:56+08:00" ;
+    ur:itemCount 49 ;
+    ur:inputFingerprint "config=ecf3aeff2ca41dca524d0b4928f60697" ;
+    ur:inputFingerprint "abox=639e09ffab1513b42bbdfafa88bb7988" ;
+    ur:inputFingerprint "eval_rules=ec2bc65d195aac5942aac577b7fc44dd" ;
+    ur:inputFingerprint "calc_rules=4578ac63c86b7ee029e0778548cf3a03" ;
+    ur:inputFingerprint "baseline=88986af0a34274b719905cc120b69c0e" ;
+    ur:inputFingerprint "mock=280d5d02dd3987b8c3f2a96de569d567" ;
+    ur:inputFingerprint "onto=e9cc33a37e113f86f7239197ff8d493b" ;
+    ur:inputFingerprint "mock_extra=3cf9e927d37e58c2469c87dfe3ebb214" ;
+    ur:inputFingerprint "enum_vocab=f039d86cf0461d9042fd090288cfbd22" ;
+    ur:resultComment "指纹字段；换城市按此追溯输入版本"@zh .
+
+ur:ERun_1_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_1 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "255.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标1 子项OR：主TTL派生 4 个核查项 (CI_H1_1,CI_H1_2,CI_H1_3,CI_H1_4)，楼栋去重命中 255 栋；派生：占比化：255 ÷ 3599 × 100"@zh .
+
+ur:ERun_11_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_11 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "277.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "B2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "ResidentialQuarter 户数(需求)−现状车位 缺口比例≥25%: 277/347；户数0排除 57；派生：占比化：277 ÷ 404 × 100"@zh .
+
+ur:ERun_12_CM_S01 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S01 ;
+    ur:indicatorValue "68.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S02 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S02 ;
+    ur:indicatorValue "30.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S03 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S03 ;
+    ur:indicatorValue "52.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S04 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S04 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S05 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S05 ;
+    ur:indicatorValue "8.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S06 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S06 ;
+    ur:indicatorValue "12.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S07 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S07 ;
+    ur:indicatorValue "24.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S08 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S08 ;
+    ur:indicatorValue "4.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S09 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S09 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S10 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S10 ;
+    ur:indicatorValue "73.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S11 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S11 ;
+    ur:indicatorValue "6.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S12 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S12 ;
+    ur:indicatorValue "48.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S13 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S13 ;
+    ur:indicatorValue "211.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S14 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S14 ;
+    ur:indicatorValue "2.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S15 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S15 ;
+    ur:indicatorValue "4.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S16 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S16 ;
+    ur:indicatorValue "6.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S17 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S17 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S18 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S18 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S19 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S19 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S20 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S20 ;
+    ur:indicatorValue "9.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S21 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S21 ;
+    ur:indicatorValue "2.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S22 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S22 ;
+    ur:indicatorValue "11.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S23 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S23 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S24 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S24 ;
+    ur:indicatorValue "10.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S25 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S25 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S26 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S26 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S27 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S27 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S28 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S28 ;
+    ur:indicatorValue "10.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S29 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S29 ;
+    ur:indicatorValue "8.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S30 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S30 ;
+    ur:indicatorValue "173.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S31 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S31 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S32 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S32 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S33 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S33 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S34 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S34 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S35 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S35 ;
+    ur:indicatorValue "310.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S36 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S36 ;
+    ur:indicatorValue "524.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S37 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S37 ;
+    ur:indicatorValue "1404.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S38 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S38 ;
+    ur:indicatorValue "948.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S39 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S39 ;
+    ur:indicatorValue "1049.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S40 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S40 ;
+    ur:indicatorValue "159.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S41 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S41 ;
+    ur:indicatorValue "33.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S42 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S42 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S43 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S43 ;
+    ur:indicatorValue "27.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S44 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S44 ;
+    ur:indicatorValue "15.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S45 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S45 ;
+    ur:indicatorValue "42.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S46 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S46 ;
+    ur:indicatorValue "10.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S47 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S47 ;
+    ur:indicatorValue "3.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S48 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S48 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S49 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S49 ;
+    ur:indicatorValue "20.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S50 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S50 ;
+    ur:indicatorValue "1562.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S51 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S51 ;
+    ur:indicatorValue "10.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S52 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S52 ;
+    ur:indicatorValue "115.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_12_CM_S53 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_12 ;
+    ur:assesses ur:CM_S53 ;
+    ur:indicatorValue "35.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足（按全市派生）"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "404 对（只累加正缺口）聚合到 53 社区；全市派生：均值化：7037 ÷ 404"@zh .
+
+ur:ERun_13_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_13 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "77.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 28 社区，非缺测），Σ=77；派生：占比化：77 ÷ 404 × 100"@zh .
+
+ur:ERun_14_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_14 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "23.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "B" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "指标14三档判定未达标 23（只数 Indicator_14，判定值 ['未配建', '配建不达标']）；派生：占比化：23 ÷ 53 × 100"@zh .
+
+ur:ERun_15_CM_S01 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S01 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.57 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S02 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S02 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.37 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S03 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S03 ;
+    ur:indicatorValue "0.2002"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.2002 km ÷ 0.44 km² ×1000 = 455.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S04 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S04 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.43 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S05 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S05 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.33 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S06 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S06 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.49 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S07 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S07 ;
+    ur:indicatorValue "0.05"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.05 km ÷ 0.45 km² ×1000 = 111.1111 m/km²"@zh .
+
+ur:ERun_15_CM_S08 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S08 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.44 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S09 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S09 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.22 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S10 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S10 ;
+    ur:indicatorValue "1.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：1 km ÷ 0.67 km² ×1000 = 1492.5373 m/km²"@zh .
+
+ur:ERun_15_CM_S11 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S11 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.52 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S12 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S12 ;
+    ur:indicatorValue "7.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：7 km ÷ 0.87 km² ×1000 = 8045.9770 m/km²"@zh .
+
+ur:ERun_15_CM_S13 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S13 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.36 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S14 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S14 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.56 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S15 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S15 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.31 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S16 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S16 ;
+    ur:indicatorValue "0.1"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.1 km ÷ 1.54 km² ×1000 = 64.9351 m/km²"@zh .
+
+ur:ERun_15_CM_S17 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S17 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.24 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S18 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S18 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.42 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S19 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S19 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.47 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S20 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S20 ;
+    ur:indicatorValue "0.1204"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.1204 km ÷ 0.73 km² ×1000 = 164.9315 m/km²"@zh .
+
+ur:ERun_15_CM_S21 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S21 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.44 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S22 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S22 ;
+    ur:indicatorValue "0.22"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.22 km ÷ 2.29 km² ×1000 = 96.0699 m/km²"@zh .
+
+ur:ERun_15_CM_S23 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S23 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.19 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S24 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S24 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.315 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S25 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S25 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.296 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S26 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S26 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.7 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S27 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S27 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.963 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S28 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S28 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.195 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S29 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S29 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.332 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S30 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S30 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.96 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S31 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S31 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.903 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S32 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S32 ;
+    ur:indicatorValue "0.1"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0.1 km ÷ 0.24 km² ×1000 = 416.6667 m/km²"@zh .
+
+ur:ERun_15_CM_S33 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S33 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.6598 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S34 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S34 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.317 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S35 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S35 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.533 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S36 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S36 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.49 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S37 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S37 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.68 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S38 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S38 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.59 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S39 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S39 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.93 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S40 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S40 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.33 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S41 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S41 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.28 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S42 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S42 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.23 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S43 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S43 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.65 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S44 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S44 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S45 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S45 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.84 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S46 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S46 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.41 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S47 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S47 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.36 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S48 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S48 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.25 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S49 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S49 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.51 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S50 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S50 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.77 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S51 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S51 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.94 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S52 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S52 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 1.47 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_15_CM_S53 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_15 ;
+    ur:assesses ur:CM_S53 ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "E" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "千米"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 45 社区，非缺测），Σ=8.7906；逐社区派生：社区面积密度：0 km ÷ 0.91 km² ×1000 = 0.0000 m/km²"@zh .
+
+ur:ERun_27_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_27 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "58.5"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "covered_residential_area=58.5 ÷ total_residential_area=100.0"@zh .
+
+ur:ERun_30_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_30 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "8.0"^^xsd:decimal ;
+    ur:calcForm "R2" ; ur:calcParadigm "D" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "km/km²"@zh ;
+    ur:resultComment "road_length_km=960.0 ÷ built_up_area_km2=120.0"@zh .
+
+ur:ERun_37_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_37 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "28.5"^^xsd:decimal ;
+    ur:calcForm "R6" ; ur:calcParadigm "R6" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "km/h"@zh ;
+    ur:resultComment "7 个观测值普通平均"@zh .
+
+ur:ERun_39_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_39 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "35.0"^^xsd:decimal ;
+    ur:calcForm "R5" ; ur:calcParadigm "R5" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "月"@zh ;
+    ur:resultComment "7 个月份取最大"@zh .
+
+ur:ERun_51_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_51 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "82.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "monitored_count=82 ÷ total_project_count=100"@zh .
+
+ur:ERun_2_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_2 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "25.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标2 子项OR：主TTL派生 3 个核查项 (CI_H2_1,CI_H2_2,CI_H2_3)，楼栋去重命中 25 栋；派生：占比化：25 ÷ 3599 × 100"@zh .
+
+ur:ERun_3_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_3 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "2333.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标3 子项OR：主TTL派生 8 个核查项 (CI_H3_1,CI_H3_2,CI_H3_3,CI_H3_4,CI_H3_5,CI_H3_6,CI_H3_7,CI_H3_8)，楼栋去重命中 2333 栋；派生：占比化：2333 ÷ 3599 × 100"@zh .
+
+ur:ERun_4_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_4 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "330.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标4 子项OR：主TTL派生 5 个核查项 (CI_H4_1,CI_H4_2,CI_H4_3,CI_H4_4,CI_H4_5)，楼栋去重命中 330 栋；派生：占比化：330 ÷ 3599 × 100"@zh .
+
+ur:ERun_5_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_5 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1349.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标5 子项OR：主TTL派生 3 个核查项 (CI_H5_1,CI_H5_2,CI_H5_3)，楼栋去重命中 1349 栋；派生：占比化：1349 ÷ 3599 × 100"@zh .
+
+ur:ERun_6_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_6 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "2495.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标6 子项OR：主TTL派生 4 个核查项 (CI_H6_1,CI_H6_2,CI_H6_3,CI_H6_4)，楼栋去重命中 2495 栋；派生：占比化：2495 ÷ 3599 × 100"@zh .
+
+ur:ERun_7_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_7 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1012.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标7 子项OR：主TTL派生 3 个核查项 (CI_H7_1,CI_H7_2,CI_H7_3)，楼栋去重命中 1012 栋；派生：占比化：1012 ÷ 3599 × 100"@zh .
+
+ur:ERun_8_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_8 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1301.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A2" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "指标8 子项OR：主TTL派生 4 个核查项 (CI_H8_1,CI_H8_2,CI_H8_3,CI_H8_4)，楼栋去重命中 1301 栋；派生：占比化：1301 ÷ 3599 × 100"@zh .
+
+ur:ERun_9_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_9 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "50.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "B" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "指标9三档判定未达标 50（只数 Indicator_9，判定值 ['未配建', '配建不达标']）；派生：占比化：50 ÷ 53 × 100"@zh .
+
+ur:ERun_10_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_10 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "53.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "B" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "指标10三档判定未达标 53（只数 Indicator_10，判定值 ['未配建', '配建不达标']）；派生：占比化：53 ÷ 53 × 100"@zh .
+
+ur:ERun_16_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_16 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "114.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 22 社区，非缺测），Σ=114；派生：占比化：114 ÷ 404 × 100"@zh .
+
+ur:ERun_17_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_17 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "87.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 27 社区，非缺测），Σ=87；派生：占比化：87 ÷ 404 × 100"@zh .
+
+ur:ERun_18_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_18 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "60.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "abox" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "社区指标结果直采：53 社区（0值 30 社区，非缺测），Σ=60；派生：占比化：60 ÷ 404 × 100"@zh .
+
+ur:ERun_28_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_28 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "0.24999999999999997"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "【待核·量纲】"@zh ;
+    ur:resultComment "current_area=0.35 − previous_area=0.1"@zh .
+
+ur:ERun_31_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_31 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "92.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "green_built_area=92.0 ÷ new_start_area=100.0"@zh .
+
+ur:ERun_32_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_32 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "88.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "listed_count=88.0 ÷ recognized_total=100.0"@zh .
+
+ur:ERun_33_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_33 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "12.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "idle_halfyear_count=12.0 ÷ published_total=100.0"@zh .
+
+ur:ERun_34_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_34 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "起"@zh ;
+    ur:resultComment "直接取模拟值 negative_event_count=1.0"@zh .
+
+ur:ERun_35_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_35 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "2.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "栋"@zh ;
+    ur:resultComment "直接取模拟值 unapproved_demolition_count=2.0"@zh .
+
+ur:ERun_38_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_38 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "12.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "covered_commute=12.0 ÷ total_commute=100.0"@zh .
+
+ur:ERun_42_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_42 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "accident_deaths=1.0 ÷ project_count=100.0"@zh .
+
+ur:ERun_44_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_44 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "65.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "emergency_supply=65.0 ÷ normal_supply=100.0"@zh .
+
+ur:ERun_48_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_48 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "50.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "covered_area=50.0 ÷ total_area=100.0"@zh .
+
+ur:ERun_49_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_49 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "85.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "直接取模拟值 renovated_shelter_count=85.0"@zh .
+
+ur:ERun_52_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_52 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "93.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "configured_building_count=93.0 ÷ highrise_total=100.0"@zh .
+
+ur:ERun_53_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_53 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "1200.0"^^xsd:decimal ;
+    ur:calcForm "R2" ; ur:calcParadigm "D" ;
+    ur:dataSource "mock" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "件/km²"@zh ;
+    ur:resultComment "handled_items=1200.0 ÷ platform_area_km2=1.0"@zh .
+
+ur:ERun_19_NB_A a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:NB_A ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_19_NB_B a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:NB_B ;
+    ur:indicatorValue "100.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_19_NB_C a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:NB_C ;
+    ur:indicatorValue "67.6066"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_19_NB_D a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:NB_D ;
+    ur:indicatorValue "38.7327"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_19_NB_E a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:NB_E ;
+    ur:indicatorValue "53.229"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_19_URBAN a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_19 ;
+    ur:assesses ur:URBAN ;
+    ur:indicatorValue "55.2782"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 0/4.312=0.00%；NB_B 6.31/5.033=125.37%（raw 125.37% 封顶100%）；NB_C 3.98/5.887=67.61%；NB_D 4.01/10.353=38.73%；NB_E 4.08/7.665=53.23%；URBAN 18.38/33.25=55.28%）"@zh .
+
+ur:ERun_22_NB_A a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:NB_A ;
+    ur:indicatorValue "100.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_22_NB_B a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:NB_B ;
+    ur:indicatorValue "9.1881"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_22_NB_C a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:NB_C ;
+    ur:indicatorValue "20.3839"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_22_NB_D a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:NB_D ;
+    ur:indicatorValue "39.7952"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_22_NB_E a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:NB_E ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_22_URBAN a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_22 ;
+    ur:assesses ur:URBAN ;
+    ur:indicatorValue "34.9246"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "街区级清单（NB_A 5.83/4.312=135.20%（raw 135.20% 封顶100%）；NB_B 0.4624/5.033=9.19%；NB_C 1.2/5.887=20.38%；NB_D 4.12/10.353=39.80%；NB_E 0/7.665=0.00%；URBAN 11.6124/33.25=34.92%）"@zh .
+
+ur:ERun_23_NB_A a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:NB_A ;
+    ur:indicatorValue "2.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_23_NB_B a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:NB_B ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_23_NB_C a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:NB_C ;
+    ur:indicatorValue "2.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_23_NB_D a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:NB_D ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_23_NB_E a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:NB_E ;
+    ur:indicatorValue "0.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_23_URBAN a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_23 ;
+    ur:assesses ur:URBAN ;
+    ur:indicatorValue "4.0"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "条"@zh ;
+    ur:resultComment "街区级清单（NB_A 2 条；NB_B 0 条；NB_C 2 条；NB_D 0 条；NB_E 0 条；URBAN 4 条）"@zh .
+
+ur:ERun_29_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_29 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "0.101032006245121"^^xsd:decimal ;
+    ur:calcForm "R2" ; ur:calcParadigm "D" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "平方米/人"@zh ;
+    ur:resultComment "清单 6 设施 Σ面积=64711㎡ ÷ 人口640500 = 0.10103㎡/人"@zh .
+
+ur:ERun_36_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_36 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "7.0"^^xsd:decimal ;
+    ur:calcForm "R3" ; ur:calcParadigm "E" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "很好"@zh ;
+    ur:dimensionUnit "个"@zh ;
+    ur:resultComment "recognized_this_year=96.0 − recognized_last_year=89.0"@zh .
+
+ur:ERun_40_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_40 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "72.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "renovated_village_count=18 ÷ total_village_count=25"@zh .
+
+ur:ERun_41_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_41 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "58.333333333333336"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "renovated_units=455 ÷ total_units=780"@zh .
+
+ur:ERun_43_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_43 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "120.0"^^xsd:decimal ;
+    ur:calcForm "R2" ; ur:calcParadigm "D" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "m³/h/km²"@zh ;
+    ur:resultComment "drainage_capacity_m3h=14400 ÷ built_up_area_km2=120"@zh .
+
+ur:ERun_45_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_45 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "0.0468384074941452"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "个/万人"@zh ;
+    ur:resultComment "清单 3 实体（危旧桥梁计数） ÷ (人口64.05/万人) = 0.04684座/万人"@zh .
+
+ur:ERun_46_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_46 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "0.0312256049960968"^^xsd:decimal ;
+    ur:calcForm "R4" ; ur:calcParadigm "A1" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "座/万人"@zh ;
+    ur:resultComment "清单 2 实体（危旧桥梁计数） ÷ (人口64.05/万人) = 0.03123座/万人"@zh .
+
+ur:ERun_47_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_47 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "28.125"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "不足"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "renovated_length_km=90 ÷ plan_length_km=320"@zh .
+
+ur:ERun_50_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_50 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "80.0"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "一般"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "monitored_risk_points=28 ÷ total_risk_points=35"@zh .
+
+ur:ERun_54_城区 a ur:AssessmentResult ;
+    ur:ofIndicator ur:Indicator_54 ;
+    ur:assesses ur:城区 ;
+    ur:indicatorValue "92.3076923076923"^^xsd:decimal ;
+    ur:calcForm "R1" ; ur:calcParadigm "C2" ;
+    ur:dataSource "mock_extra" ;
+    ur:evaluationGrade "较好"@zh ;
+    ur:dimensionUnit "%"@zh ;
+    ur:resultComment "rectified_problem_count=24 ÷ total_problem_count=26"@zh .
+
